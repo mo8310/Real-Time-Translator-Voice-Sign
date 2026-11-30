@@ -6,7 +6,7 @@ Everyday communication between sign-language users and people who do not know si
 
 ## Original Foundation and Attribution
 
-Ishara is adapted and maintained by our team, based on the original open-source project *Real-Time Communication System Powered by AI for Specially Abled* by **Deva0813**, available on GitHub at [https://github.com/Deva0813/Real-time-Sign-Language-Translator-Virtual-Camera](https://github.com/Deva0813/Real-time-Sign-Language-Translator-Virtual-Camera). The original repository (Team ID `PNT2022TMID22290`, authored by Devanand M, Dhinesh M, Komesh S, and Veluru Balaji under the GNU GPL v3.0 `LICENSE`) contributed the core idea of pairing MediaPipe Holistic landmark extraction with YOLOv5 gesture weights, a Flask web prototype, and a `pyvirtualcam` virtual camera script.
+The original repository *Real-Time Communication System Powered by AI for Specially Abled* (Team ID `PNT2022TMID22290`, authored by Devanand M, Dhinesh M, Komesh S, and Veluru Balaji under the GNU GPL v3.0 `LICENSE`, [github.com/Deva0813/Real-time-Sign-Language-Translator-Virtual-Camera](https://github.com/Deva0813/Real-time-Sign-Language-Translator-Virtual-Camera)) contributed the core idea of pairing MediaPipe Holistic landmark extraction with YOLOv5 gesture weights, a Flask web prototype, and a `pyvirtualcam` virtual camera script.
 
 ## What Our Team Changed and Why
 
