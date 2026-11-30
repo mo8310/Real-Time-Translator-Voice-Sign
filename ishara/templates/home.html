@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Home | Ishara{% endblock %}
+
+{% block body %}
+<section class="ishara-card">
+    <div class="ishara-hero-grid">
+        <div>
+            <span class="ishara-pill"><i class="fa-solid fa-seedling"></i> Ishara</span>
+            <h2 class="ishara-hero-title">Real-Time Sign Language Translator &amp; Virtual Camera</h2>
+            <p class="ishara-hero-desc">
+                Welcome to <strong>Ishara</strong>. Translate sign language gestures into text from
+                your live webcam, transcribe spoken speech in your browser, save your personal
+                translation history, or stream captioned video directly into video calls.
+            </p>
+            <div class="ishara-hero-actions">
+                <a class="ishara-btn-primary" href="/modes">
+                    <i class="fa-solid fa-play"></i> Open Translator
+                </a>
+                <a class="ishara-btn-secondary" href="/about">
+                    <i class="fa-solid fa-users"></i> About &amp; Team
+                </a>
+                <a class="ishara-btn-secondary" href="/profile">
+                    <i class="fa-solid fa-clock-rotate-left"></i> My Saved History
+                </a>
+            </div>
+        </div>
+        <div class="ishara-visual-box">
+            <img src="{{ url_for('static', filename='graphics/ishara-hero.svg') }}" alt="Ishara Sign Language Translation">
+        </div>
+    </div>
+</section>
+
+<section class="ishara-card ishara-spacer-top">
+    <h2 class="ishara-heading">How Ishara Works</h2>
+    <p class="ishara-subtitle">
+        Two-way communication tools for sign-language users and hearing speakers.
+    </p>
+    <div class="ishara-grid-3">
+        <div class="ishara-subcard">
+            <div class="ishara-icon-box"><i class="fa-solid fa-video"></i></div>
+            <h3>Live Sign Recognition</h3>
+            <p>
+                Extracts upper-body and hand landmarks with MediaPipe Holistic and classifies
+                gestures in real time with a YOLOv5 model.
+            </p>
+        </div>
+        <div class="ishara-subcard">
+            <div class="ishara-icon-box"><i class="fa-solid fa-microphone"></i></div>
+            <h3>Speech-to-Text</h3>
+            <p>
+                Converts spoken words into readable on-screen captions using browser speech
+                recognition and saves transcripts to your account.
+            </p>
+        </div>
+        <div class="ishara-subcard">
+            <div class="ishara-icon-box"><i class="fa-solid fa-camera-retro"></i></div>
+            <h3>Virtual Camera Output</h3>
+            <p>
+                Streams live video with overlaid gesture captions to Zoom, Google Meet, or
+                Microsoft Teams via OBS Virtual Camera.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="ishara-card ishara-spacer-top">
+    <div class="ishara-grid-2" style="align-items: center;">
+        <div>
+            <h2 class="ishara-heading">Recognition Pipeline</h2>
+            <p class="ishara-subtitle" style="margin-bottom: 16px;">
+                Each webcam frame is processed for pose and hand landmarks onto a clean skeleton
+                canvas before YOLOv5 inference, keeping gesture recognition focused on hand shape
+                and posture rather than room background.
+            </p>
+            <div class="ishara-tech-strip">
+                <span class="ishara-tech-badge"><i class="fa-brands fa-python"></i> Python</span>
+                <span class="ishara-tech-badge"><i class="fa-solid fa-server"></i> Flask</span>
+                <span class="ishara-tech-badge"><i class="fa-solid fa-eye"></i> OpenCV</span>
+                <span class="ishara-tech-badge"><i class="fa-solid fa-hand"></i> MediaPipe</span>
+                <span class="ishara-tech-badge"><i class="fa-solid fa-microchip"></i> PyTorch / YOLOv5</span>
+            </div>
+        </div>
+        <div class="ishara-visual-box" style="min-height: 220px;">
+            <img src="{{ url_for('static', filename='graphics/ishara-pipeline.svg') }}" alt="Ishara Gesture Recognition Pipeline">
+        </div>
+    </div>
+</section>
+
+<section class="ishara-card ishara-spacer-top" id="our-team">
+    <h2 class="ishara-heading">Our Team</h2>
+    <p class="ishara-subtitle">
+        Meet the members behind <strong>Ishara</strong>.
+    </p>
+    <div class="ishara-team-grid" id="home-team-grid"></div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    renderIsharaTeam('home-team-grid');
+</script>
+{% endblock %}

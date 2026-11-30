@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Sign Up | Ishara{% endblock %}
+
+{% block body %}
+<div class="ishara-card ishara-auth-card">
+    <form name="isharaSignupForm" action="/signup" method="post">
+        <div class="text-center mb-4">
+            <span class="ishara-pill"><i class="fa-solid fa-user-plus"></i> Create Ishara Account</span>
+            <h2 class="ishara-heading mb-1">Sign Up</h2>
+            <p class="text-muted small mb-0">Create your personal Ishara account to use the translator and save your data.</p>
+        </div>
+
+        {% if error %}
+        <div class="ishara-alert ishara-alert-danger">{{ error }}</div>
+        {% endif %}
+
+        <div class="mb-3">
+            <label for="full_name" class="ishara-label">Full Name</label>
+            <input type="text" id="full_name" name="full_name" class="ishara-input" placeholder="Enter your name" value="{{ full_name or '' }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="email" class="ishara-label">Email</label>
+            <input type="email" id="email" name="email" class="ishara-input" placeholder="Enter your email address" value="{{ email or '' }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="password" class="ishara-label">Password (min 8 characters)</label>
+            <input type="password" id="password" name="password" class="ishara-input" minlength="8" placeholder="Create a password" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="user_role" class="ishara-label">Role</label>
+            <select class="ishara-select" id="user_role" name="user_role" required>
+                <option value="Student">Student</option>
+                <option value="Teacher">Teacher</option>
+                <option value="Software Engineer">Software Engineer</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label for="communication_mode" class="ishara-label">Communication Preference</label>
+            <select class="ishara-select" id="communication_mode" name="communication_mode" required>
+                <option value="Sign Language User">Sign Language User</option>
+                <option value="Speech / Hearing User">Speech / Hearing User</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label for="gender" class="ishara-label">Gender</label>
+            <select class="ishara-select" id="gender" name="gender">
+                <option value="">Prefer not to say</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+            </select>
+        </div>
+
+        <div class="d-grid gap-2 mt-4">
+            <button class="ishara-btn-primary" type="submit">Create Account</button>
+        </div>
+
+        <div class="text-center mt-3 small text-muted">
+            Already have an account? <a href="/login">Log In</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

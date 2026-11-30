@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}About &amp; Team | Ishara{% endblock %}
+
+{% block body %}
+<section class="ishara-card">
+    <div class="ishara-hero-grid">
+        <div>
+            <span class="ishara-pill"><i class="fa-solid fa-hands-asl-interpreting"></i> About Ishara</span>
+            <h2 class="ishara-hero-title">Bridging Sign Language and Speech in Real Time</h2>
+            <p class="ishara-hero-desc">
+                <strong>Ishara</strong> is an AI-powered sign language translation platform and virtual camera
+                designed to make everyday conversations and online video calls easier between sign-language users
+                and hearing speakers.
+                Ishara is adapted and maintained by our team, based on the original project by
+                <a href="https://github.com/Deva0813/Real-time-Sign-Language-Translator-Virtual-Camera" target="_blank" rel="noopener noreferrer">Deva0813</a>.
+            </p>
+            <div class="ishara-grid-2" style="gap: 14px;">
+                <div class="ishara-subcard" style="padding: 16px;">
+                    <h3 style="font-size: 1rem;">Sign-to-Text</h3>
+                    <p style="font-size: 0.9rem;">
+                        Uses MediaPipe Holistic hand &amp; pose landmarks with YOLOv5 to recognize gestures from a live webcam.
+                    </p>
+                </div>
+                <div class="ishara-subcard" style="padding: 16px;">
+                    <h3 style="font-size: 1rem;">Speech &amp; Virtual Camera</h3>
+                    <p style="font-size: 0.9rem;">
+                        Transcribes spoken speech in the browser and streams captioned video into Zoom, Meet, or Teams.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="ishara-visual-box">
+            <img src="{{ url_for('static', filename='graphics/ishara-hero.svg') }}" alt="Ishara Sign Language Translation">
+        </div>
+    </div>
+</section>
+
+<section class="ishara-card ishara-spacer-top">
+    <span class="ishara-pill"><i class="fa-solid fa-users"></i> Ishara</span>
+    <h2 class="ishara-heading">Our Team</h2>
+    <p class="ishara-subtitle">
+        Meet the members behind <strong>Ishara</strong>.
+    </p>
+
+    <div class="ishara-team-grid" id="about-team-grid"></div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    renderIsharaTeam('about-team-grid');
+</script>
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Live Sign Translation | Ishara{% endblock %}
+
+{% block body %}
+<section class="ishara-card">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <span class="ishara-pill"><i class="fa-solid fa-video"></i> Ishara Live Camera</span>
+            <h2 class="ishara-heading mb-1">Sign Language to Text</h2>
+            <p class="ishara-subtitle mb-0">
+                Perform a supported sign in view of your webcam. Recognized signs are saved to your account.
+            </p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <a href="/modes" class="ishara-btn-secondary">Switch Mode</a>
+            <a href="/home" class="ishara-btn-secondary">
+                <i class="fa-solid fa-stop"></i> Stop &amp; Return Home
+            </a>
+        </div>
+    </div>
+
+    <div class="ishara-workspace-grid">
+        <div class="ishara-panel">
+            <span class="ishara-panel-label">Webcam &amp; Landmark Overlay</span>
+            <div class="ishara-camera-box">
+                <img src="{{ url_for('camera_feed') }}" alt="Ishara Live Webcam Stream">
+            </div>
+        </div>
+
+        <div class="ishara-panel">
+            <span class="ishara-panel-label">Predicted Gesture</span>
+            <div class="ishara-prediction-box">
+                <span id="gesture-output" class="ishara-prediction-text">{{ gesture if gesture else "--" }}</span>
+            </div>
+            <div class="mt-3">
+                <span class="ishara-panel-label">Your Recent Saved Signs</span>
+                <ul class="ishara-history-list" id="sign-history">
+                    {% if history %}
+                        {% for item in history %}
+                        <li class="ishara-history-item">
+                            <span>{{ item.content }}</span>
+                            <span class="ishara-history-badge">{{ item.mode }}</span>
+                        </li>
+                        {% endfor %}
+                    {% else %}
+                        <li class="text-muted small">No saved translations yet.</li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    setInterval(function () {
+        fetch('/current-gesture')
+            .then(function (response) { return response.json(); })
+            .then(function (data) {
+                if (typeof data === 'string') {
+                    document.getElementById("gesture-output").textContent = data || "--";
+                }
+            })
+            .catch(function () {});
+    }, 500);
+
+    setInterval(function () {
+        fetch('/translations')
+            .then(function (response) { return response.json(); })
+            .then(function (data) {
+                const list = document.getElementById("sign-history");
+                if (!data.items || !data.items.length) return;
+                list.innerHTML = data.items.slice(0, 8).map(function (item) {
+                    return `<li class="ishara-history-item"><span>${item.content}</span><span class="ishara-history-badge">${item.mode}</span></li>`;
+                }).join('');
+            })
+            .catch(function () {});
+    }, 3000);
+</script>
+{% endblock %}

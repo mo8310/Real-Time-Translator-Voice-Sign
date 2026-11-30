@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+{% block title %}Profile | Ishara{% endblock %}
+
+{% block body %}
+<section class="ishara-card">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <span class="ishara-pill"><i class="fa-solid fa-user"></i> Ishara Account</span>
+            <h2 class="ishara-heading mb-0">{{ userinfo.name }}'s Profile</h2>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <button id="view-profile-btn" type="button" class="ishara-btn-secondary">Profile &amp; History</button>
+            <button id="edit-profile-btn" type="button" class="ishara-btn-secondary">Edit Profile</button>
+            <button id="change-password-btn" type="button" class="ishara-btn-secondary">Change Password</button>
+            <a href="/logout" class="ishara-btn-primary">Log Out</a>
+        </div>
+    </div>
+
+    {% if notice %}
+    <div class="ishara-alert ishara-alert-success">{{ notice }}</div>
+    {% endif %}
+    {% if error %}
+    <div class="ishara-alert ishara-alert-danger">{{ error }}</div>
+    {% endif %}
+
+    <div id="profile-panel">
+        <div class="ishara-grid-2">
+            <div class="ishara-subcard">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <div class="ishara-avatar-wrap" style="width: 64px; height: 64px;">
+                        <span>{{ userinfo.name[:2].upper() }}</span>
+                    </div>
+                    <div>
+                        <h3 class="mb-0">{{ userinfo.name }}</h3>
+                        <span class="text-muted small">{{ userinfo.role }}{% if userinfo.is_admin %} &bull; Admin{% endif %}</span>
+                    </div>
+                </div>
+                <table class="table table-borderless mb-0">
+                    <tr><th>Email</th><td>{{ userinfo.email }}</td></tr>
+                    <tr><th>Preference</th><td>{{ userinfo.preference }}</td></tr>
+                    <tr><th>Date of Birth</th><td>{{ userinfo.dob or '—' }}</td></tr>
+                    <tr><th>Gender</th><td>{{ userinfo.gender or '—' }}</td></tr>
+                    <tr><th>LinkedIn</th><td>{% if userinfo.linkedin %}<a href="{{ userinfo.linkedin }}" target="_blank" rel="noopener noreferrer">{{ userinfo.linkedin }}</a>{% else %}—{% endif %}</td></tr>
+                    <tr><th>Bio</th><td>{{ userinfo.bio or '—' }}</td></tr>
+                </table>
+            </div>
+
+            <div class="ishara-subcard">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h3 class="mb-0">Your Saved Translations</h3>
+                    <button type="button" id="clear-history-btn" class="ishara-btn-secondary" style="padding: 6px 14px; font-size: 0.82rem;">Clear</button>
+                </div>
+                <ul class="ishara-history-list" id="profile-history">
+                    {% if translations %}
+                        {% for item in translations %}
+                        <li class="ishara-history-item">
+                            <span>{{ item.content }}</span>
+                            <span class="ishara-history-badge">{{ item.mode }}</span>
+                        </li>
+                        {% endfor %}
+                    {% else %}
+                        <li class="text-muted small">No translations saved to your account yet.</li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="edit-panel" hidden>
+        <div class="ishara-subcard">
+            <h3 class="mb-3">Edit Profile</h3>
+            <form action="/profile/update" method="post">
+                <div class="ishara-grid-2">
+                    <div>
+                        <label class="ishara-label" for="full_name">Name</label>
+                        <input type="text" class="ishara-input" id="full_name" name="full_name" value="{{ userinfo.name }}" required>
+                    </div>
+                    <div>
+                        <label class="ishara-label" for="user_role">Role</label>
+                        <select class="ishara-select" id="user_role" name="user_role">
+                            <option value="Student" {% if userinfo.role == 'Student' %}selected{% endif %}>Student</option>
+                            <option value="Teacher" {% if userinfo.role == 'Teacher' %}selected{% endif %}>Teacher</option>
+                            <option value="Software Engineer" {% if userinfo.role == 'Software Engineer' %}selected{% endif %}>Software Engineer</option>
+                            {% if userinfo.is_admin %}<option value="Admin" {% if userinfo.role == 'Admin' %}selected{% endif %}>Admin</option>{% endif %}
+                        </select>
+                    </div>
+                    <div>
+                        <label class="ishara-label" for="communication_mode">Communication Preference</label>
+                        <select class="ishara-select" id="communication_mode" name="communication_mode">
+                            <option value="Sign Language User" {% if userinfo.preference == 'Sign Language User' %}selected{% endif %}>Sign Language User</option>
+                            <option value="Speech / Hearing User" {% if userinfo.preference == 'Speech / Hearing User' %}selected{% endif %}>Speech / Hearing User</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="ishara-label" for="dob">Date of Birth</label>
+                        <input type="date" class="ishara-input" id="dob" name="dob" value="{{ userinfo.dob }}">
+                    </div>
+                    <div>
+                        <label class="ishara-label" for="gender">Gender</label>
+                        <select class="ishara-select" id="gender" name="gender">
+                            <option value="">Prefer not to say</option>
+                            <option value="Male" {% if userinfo.gender == 'Male' %}selected{% endif %}>Male</option>
+                            <option value="Female" {% if userinfo.gender == 'Female' %}selected{% endif %}>Female</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="ishara-label" for="linkedin_url">LinkedIn URL</label>
+                        <input type="url" class="ishara-input" id="linkedin_url" name="linkedin_url" value="{{ userinfo.linkedin }}" placeholder="https://www.linkedin.com/in/...">
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <label class="ishara-label" for="bio">Bio</label>
+                    <textarea class="ishara-textarea" id="bio" name="bio">{{ userinfo.bio }}</textarea>
+                </div>
+                <div class="mt-3">
+                    <button type="submit" class="ishara-btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="password-panel" hidden>
+        <div class="ishara-subcard ishara-auth-card">
+            <h3 class="mb-3">Change Password</h3>
+            <form action="/profile/password" method="post">
+                <div class="mb-3">
+                    <label class="ishara-label" for="current_password">Current Password</label>
+                    <input type="password" class="ishara-input" id="current_password" name="current_password" required>
+                </div>
+                <div class="mb-3">
+                    <label class="ishara-label" for="new_password">New Password (min 8 characters)</label>
+                    <input type="password" class="ishara-input" id="new_password" name="new_password" minlength="8" required>
+                </div>
+                <div class="mb-3">
+                    <label class="ishara-label" for="confirm_password">Confirm New Password</label>
+                    <input type="password" class="ishara-input" id="confirm_password" name="confirm_password" minlength="8" required>
+                </div>
+                <button type="submit" class="ishara-btn-primary">Update Password</button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const profilePanel = document.getElementById('profile-panel');
+    const editPanel = document.getElementById('edit-panel');
+    const passwordPanel = document.getElementById('password-panel');
+
+    document.getElementById('view-profile-btn').addEventListener('click', function () {
+        profilePanel.hidden = false;
+        editPanel.hidden = true;
+        passwordPanel.hidden = true;
+    });
+    document.getElementById('edit-profile-btn').addEventListener('click', function () {
+        profilePanel.hidden = true;
+        editPanel.hidden = false;
+        passwordPanel.hidden = true;
+    });
+    document.getElementById('change-password-btn').addEventListener('click', function () {
+        profilePanel.hidden = true;
+        editPanel.hidden = true;
+        passwordPanel.hidden = false;
+    });
+
+    const clearBtn = document.getElementById('clear-history-btn');
+    if (clearBtn) {
+        clearBtn.addEventListener('click', function () {
+            fetch('/translations', { method: 'DELETE' })
+                .then(function () {
+                    document.getElementById('profile-history').innerHTML =
+                        '<li class="text-muted small">No translations saved to your account yet.</li>';
+                });
+        });
+    }
+</script>
+{% endblock %}

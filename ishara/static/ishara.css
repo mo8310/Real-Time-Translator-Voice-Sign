@@ -1,0 +1,735 @@
+/*
+ * Ishara — Unified Theme & Responsive Layout
+ * Single place to change the university background image and fallback color.
+ */
+:root {
+    --ishara-bg-image: url("/assets/university-bg.jpg");
+    --ishara-bg-color: #eef2f5;
+    --ishara-bg-overlay: rgba(238, 242, 245, 0.74);
+
+    --ishara-surface: rgba(255, 255, 255, 0.92);
+    --ishara-surface-dark: #132029;
+    --ishara-border: rgba(15, 23, 42, 0.09);
+
+    --ishara-text: #17232d;
+    --ishara-text-secondary: #485866;
+    --ishara-text-muted: #687887;
+
+    --ishara-accent: #147a5c;
+    --ishara-accent-soft: rgba(20, 122, 92, 0.11);
+    --ishara-accent-secondary: #0f6e8c;
+
+    --ishara-shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.06);
+    --ishara-shadow-md: 0 14px 36px rgba(15, 23, 42, 0.1);
+    --ishara-radius-md: 14px;
+    --ishara-radius-lg: 22px;
+    --ishara-shell-max: 1680px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: "Plus Jakarta Sans", "Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--ishara-text);
+    background-color: var(--ishara-bg-color);
+    background-image: linear-gradient(var(--ishara-bg-overlay), var(--ishara-bg-overlay)), var(--ishara-bg-image);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.6);
+}
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--ishara-accent), var(--ishara-accent-secondary));
+    border-radius: 999px;
+}
+
+/* Wide Sticky Navbar */
+.ishara-nav {
+    position: sticky;
+    top: 12px;
+    z-index: 50;
+    margin: 12px auto 0;
+    width: min(var(--ishara-shell-max), calc(100% - 32px));
+    padding: 14px 28px;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: saturate(180%) blur(12px);
+    border: 1px solid var(--ishara-border);
+    border-radius: var(--ishara-radius-lg);
+    box-shadow: var(--ishara-shadow-sm);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.ishara-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--ishara-text);
+}
+
+.ishara-brand-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.ishara-brand-text h1 {
+    margin: 0;
+    font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    color: var(--ishara-text);
+}
+
+.ishara-brand-text span {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--ishara-text-muted);
+    font-weight: 600;
+}
+
+.ishara-nav-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.ishara-nav-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 15px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: var(--ishara-text-secondary);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.ishara-nav-links a:hover,
+.ishara-nav-links a.active {
+    background: var(--ishara-accent-soft);
+    color: var(--ishara-accent);
+}
+
+.ishara-user-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    background: var(--ishara-accent-soft);
+    color: var(--ishara-accent);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+/* Main Container */
+.ishara-main {
+    flex: 1;
+    width: min(var(--ishara-shell-max), calc(100% - 32px));
+    margin: 24px auto 36px;
+}
+
+.ishara-card {
+    background: var(--ishara-surface);
+    backdrop-filter: saturate(160%) blur(12px);
+    border: 1px solid var(--ishara-border);
+    border-radius: var(--ishara-radius-lg);
+    box-shadow: var(--ishara-shadow-md);
+    padding: clamp(22px, 3vw, 44px);
+}
+
+.ishara-heading {
+    font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ishara-text);
+    margin: 0 0 10px;
+}
+
+.ishara-subtitle {
+    color: var(--ishara-text-secondary);
+    font-size: 1.05rem;
+    margin: 0 0 26px;
+    max-width: 78ch;
+}
+
+/* Buttons */
+.ishara-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 26px;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(135deg, var(--ishara-accent), var(--ishara-accent-secondary));
+    color: #ffffff;
+    font-size: 0.98rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(20, 122, 92, 0.25);
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.ishara-btn-primary:hover {
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px rgba(20, 122, 92, 0.34);
+}
+
+.ishara-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 999px;
+    border: 1px solid rgba(23, 35, 45, 0.18);
+    background: rgba(255, 255, 255, 0.88);
+    color: var(--ishara-text);
+    font-size: 0.96rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.ishara-btn-secondary:hover {
+    background: #ffffff;
+    border-color: var(--ishara-accent);
+    color: var(--ishara-accent);
+}
+
+/* Hero Section */
+.ishara-hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: clamp(24px, 4vw, 48px);
+    align-items: center;
+}
+
+.ishara-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--ishara-accent-soft);
+    color: var(--ishara-accent);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 16px;
+}
+
+.ishara-hero-title {
+    font-size: clamp(2.1rem, 3.8vw, 3.35rem);
+    font-weight: 800;
+    line-height: 1.14;
+    letter-spacing: -0.028em;
+    margin: 0 0 16px;
+    color: var(--ishara-text);
+}
+
+.ishara-hero-desc {
+    font-size: clamp(1rem, 1.25vw, 1.14rem);
+    color: var(--ishara-text-secondary);
+    margin: 0 0 28px;
+    max-width: 62ch;
+}
+
+.ishara-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.ishara-visual-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid var(--ishara-border);
+    border-radius: var(--ishara-radius-lg);
+    padding: 18px;
+    min-height: 300px;
+}
+
+.ishara-visual-box img {
+    max-height: 380px;
+    width: 100%;
+    object-fit: contain;
+}
+
+/* Grids & Cards */
+.ishara-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.ishara-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.ishara-subcard {
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid var(--ishara-border);
+    border-radius: var(--ishara-radius-md);
+    padding: 24px;
+    box-shadow: var(--ishara-shadow-sm);
+}
+
+.ishara-icon-box {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--ishara-accent-soft);
+    color: var(--ishara-accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 14px;
+}
+
+.ishara-subcard h3 {
+    margin: 0 0 8px;
+    font-size: 1.16rem;
+    font-weight: 700;
+}
+
+.ishara-subcard p {
+    margin: 0;
+    color: var(--ishara-text-secondary);
+    font-size: 0.96rem;
+}
+
+/* Team Grid */
+.ishara-team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.ishara-member-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid var(--ishara-border);
+    border-radius: var(--ishara-radius-md);
+    box-shadow: var(--ishara-shadow-sm);
+}
+
+.ishara-avatar-wrap {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    overflow: hidden;
+    position: relative;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, var(--ishara-accent), var(--ishara-accent-secondary));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 1.15rem;
+    border: 3px solid var(--ishara-accent-soft);
+}
+
+.ishara-avatar-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.ishara-member-info h3 {
+    margin: 0 0 4px;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--ishara-text);
+}
+
+.ishara-linkedin-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #0a66c2;
+    text-decoration: none;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(10, 102, 194, 0.08);
+}
+
+.ishara-linkedin-btn:hover {
+    background: rgba(10, 102, 194, 0.16);
+    color: #0a66c2;
+}
+
+/* Tech Stack Pills */
+.ishara-tech-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+
+.ishara-tech-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 15px;
+    background: #ffffff;
+    border: 1px solid var(--ishara-border);
+    border-radius: 12px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--ishara-text);
+}
+
+/* Mode Selection Cards */
+.ishara-modes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    margin-top: 24px;
+}
+
+.ishara-mode-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 34px 28px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid var(--ishara-border);
+    border-radius: var(--ishara-radius-lg);
+    box-shadow: var(--ishara-shadow-sm);
+    text-decoration: none;
+    color: var(--ishara-text);
+    transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.ishara-mode-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--ishara-shadow-md);
+    border-color: var(--ishara-accent);
+    color: var(--ishara-text);
+}
+
+.ishara-mode-card img {
+    width: 300px;
+    height: 206px;
+    object-fit: contain;
+    margin: 16px 0;
+}
+
+/* Large Translator & Speech Workspace */
+.ishara-workspace-grid {
+    display: grid;
+    grid-template-columns: 1.55fr 0.85fr;
+    gap: 26px;
+    align-items: stretch;
+}
+
+.ishara-panel {
+    background: #ffffff;
+    border: 1px solid var(--ishara-border);
+    border-radius: var(--ishara-radius-md);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.ishara-panel-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ishara-text-muted);
+    margin-bottom: 12px;
+}
+
+.ishara-camera-box {
+    width: 100%;
+    min-height: 460px;
+    aspect-ratio: 16 / 10;
+    background: #0f172a;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ishara-camera-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ishara-prediction-box {
+    flex: 1;
+    min-height: 400px;
+    background: var(--ishara-surface-dark);
+    color: #7ee7c7;
+    border-radius: 14px;
+    padding: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.ishara-prediction-text {
+    font-size: clamp(2.25rem, 4.4vw, 3.8rem);
+    font-weight: 800;
+    word-break: break-word;
+}
+
+.ishara-transcript-box {
+    flex: 1;
+    min-height: 360px;
+    background: var(--ishara-surface-dark);
+    color: #f1f5f9;
+    border-radius: 14px;
+    padding: 26px;
+    font-size: 1.25rem;
+    line-height: 1.75;
+    overflow-y: auto;
+}
+
+.ishara-mic-btn {
+    width: 152px;
+    height: 152px;
+    border-radius: 50%;
+    border: 5px solid var(--ishara-accent-soft);
+    overflow: hidden;
+    cursor: pointer;
+    background: #ffffff;
+    padding: 0;
+    box-shadow: var(--ishara-shadow-sm);
+    transition: transform 0.15s ease, border-color 0.2s ease;
+}
+
+.ishara-mic-btn:hover {
+    transform: scale(1.03);
+    border-color: var(--ishara-accent);
+}
+
+.ishara-mic-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Auth & Profile Forms */
+.ishara-auth-card {
+    max-width: 520px;
+    margin: 28px auto;
+}
+
+.ishara-input,
+.ishara-select,
+.ishara-textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(23, 35, 45, 0.16);
+    background: #ffffff;
+    font-size: 0.96rem;
+    color: var(--ishara-text);
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ishara-input:focus,
+.ishara-select:focus,
+.ishara-textarea:focus {
+    border-color: var(--ishara-accent);
+    box-shadow: 0 0 0 3px rgba(20, 122, 92, 0.14);
+}
+
+.ishara-textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.ishara-label {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ishara-text-secondary);
+    margin-bottom: 6px;
+}
+
+.ishara-alert {
+    padding: 11px 15px;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+.ishara-alert-success {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+.ishara-alert-danger {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+.ishara-history-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.ishara-history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: #f8fafc;
+    border: 1px solid var(--ishara-border);
+    border-radius: 10px;
+    font-size: 0.92rem;
+}
+
+.ishara-history-badge {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--ishara-accent-soft);
+    color: var(--ishara-accent);
+}
+
+/* Footer */
+.ishara-footer {
+    width: min(var(--ishara-shell-max), calc(100% - 32px));
+    margin: 0 auto 20px;
+    padding: 18px 28px;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--ishara-border);
+    border-radius: var(--ishara-radius-md);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.9rem;
+    color: var(--ishara-text-secondary);
+}
+
+.ishara-footer a {
+    color: var(--ishara-accent);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.ishara-footer a:hover {
+    text-decoration: underline;
+}
+
+.ishara-spacer-top {
+    margin-top: 28px;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1100px) {
+    .ishara-workspace-grid {
+        grid-template-columns: 1fr;
+    }
+    .ishara-camera-box,
+    .ishara-prediction-box {
+        min-height: 320px;
+    }
+}
+
+@media (max-width: 960px) {
+    .ishara-hero-grid,
+    .ishara-grid-3,
+    .ishara-grid-2,
+    .ishara-modes-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .ishara-nav,
+    .ishara-main,
+    .ishara-footer {
+        width: calc(100% - 16px);
+    }
+    .ishara-nav {
+        padding: 12px 16px;
+    }
+    .ishara-camera-box {
+        min-height: 240px;
+    }
+}

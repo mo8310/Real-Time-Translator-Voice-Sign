@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" fill="none">
+  <rect width="320" height="220" rx="20" fill="#eaf3f7"/>
+  <rect x="44" y="28" width="232" height="164" rx="16" fill="#ffffff" stroke="#d2e3ea" stroke-width="2"/>
+  <rect x="142" y="54" width="36" height="58" rx="18" fill="#0f6e8c"/>
+  <path d="M124 94a36 36 0 0 0 72 0M160 130v18M140 148h40" stroke="#147a5c" stroke-width="4" stroke-linecap="round"/>
+  <path d="M98 76c-8 10-8 26 0 36M222 76c8 10 8 26 0 36" stroke="#0f6e8c" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+  <rect x="86" y="158" width="148" height="18" rx="9" fill="#e6f4ef"/>
+  <text x="160" y="171" text-anchor="middle" fill="#147a5c" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700">LIVE VOICE CAPTIONS</text>
+</svg>
