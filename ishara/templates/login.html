@@ -1,13 +1,13 @@
 {% extends "base.html" %}
-{% block title %}Log In | Ishara{% endblock %}
+{% block title %}Log In | Real-Time Translator (Voice &amp; Sign){% endblock %}
 
 {% block body %}
 <div class="ishara-card ishara-auth-card">
     <form name="isharaLoginForm" action="/login" method="post">
         <div class="text-center mb-4">
-            <span class="ishara-pill"><i class="fa-solid fa-lock"></i> Ishara Account</span>
-            <h2 class="ishara-heading mb-1">Sign In to Ishara</h2>
-            <p class="text-muted small mb-0">Log in with your account to access the translator and your saved history.</p>
+            <span class="ishara-pill"><i class="fa-solid fa-lock"></i> Account Sign In</span>
+            <h2 class="ishara-heading mb-1">Sign In</h2>
+            <p class="text-muted small mb-0">Log in to access Real-Time Translator (Voice &amp; Sign) and your saved history.</p>
         </div>
 
         {% if error %}
@@ -29,7 +29,7 @@
         </div>
 
         <div class="text-center mt-3 small text-muted">
-            New to Ishara? <a href="/signup">Create an account</a>
+            New user? <a href="/signup">Create an account</a>
         </div>
     </form>
 </div>

@@ -7,14 +7,14 @@ smtp_sender = os.environ.get("SMTP_EMAIL", "")
 smtp_password = os.environ.get("SMTP_PASSWORD", "")
 
 
-def send_notification_email(recipient, subject="Ishara Account Notice", body_text=""):
+def send_notification_email(recipient, subject="Real-Time Translator (Voice & Sign) Notice", body_text=""):
     if not smtp_sender or not smtp_password:
         return False
     message = EmailMessage()
-    message["From"] = f"Ishara <{smtp_sender}>"
+    message["From"] = f"Real-Time Translator (Voice & Sign) <{smtp_sender}>"
     message["To"] = recipient
     message["Subject"] = subject
-    message.set_content(body_text or "Hello,\n\nThank you for using Ishara.\n")
+    message.set_content(body_text or "Hello,\n\nThank you for using Real-Time Translator (Voice & Sign).\n")
 
     server = None
     try:

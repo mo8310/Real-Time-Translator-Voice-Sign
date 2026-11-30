@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Ishara — Real-Time Sign Language Translator{% endblock %}</title>
+    <title>{% block title %}Real-Time Translator (Voice &amp; Sign){% endblock %}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -23,12 +23,12 @@
     <header class="ishara-nav">
         <a class="ishara-brand" href="{{ '/home' if current_user else '/login' }}">
             <span class="ishara-brand-icon">
-                <img src="{{ url_for('static', filename='graphics/ishara-favicon.svg') }}" alt="Ishara Logo" width="42"
+                <img src="{{ url_for('static', filename='graphics/ishara-favicon.svg') }}" alt="Real-Time Translator (Voice & Sign) Logo" width="42"
                     height="42">
             </span>
             <span class="ishara-brand-text">
-                <h1>Ishara</h1>
-                <span>Real-Time Sign Language Translator</span>
+                <h1>Real-Time Translator (Voice &amp; Sign)</h1>
+                <span>AI Sign &amp; Speech Communication</span>
             </span>
         </a>
         <nav aria-label="Primary Navigation">
@@ -56,10 +56,10 @@
 
     <footer class="ishara-footer">
         <div>
-            &copy; <span id="ishara-year"></span> <strong>Ishara</strong>
+            &copy; <span id="ishara-year"></span> <strong>Real-Time Translator (Voice &amp; Sign)</strong>
         </div>
         <div>
-            Real-Time Sign Language Translator
+            AI Sign Language &amp; Speech Communication
         </div>
     </footer>
 

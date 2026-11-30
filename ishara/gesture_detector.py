@@ -1,4 +1,6 @@
 import os
+import threading
+import time
 import cv2
 import mediapipe as mp
 import numpy as np
@@ -11,10 +13,17 @@ mp_drawing = mp.solutions.drawing_utils
 mp_drawing_styles = mp.solutions.drawing_styles
 mp_holistic = mp.solutions.holistic
 
-holistic = mp_holistic.Holistic(
-    min_detection_confidence=0.3,
-    min_tracking_confidence=0.3,
-)
+_detector_lock = threading.Lock()
+
+
+def _create_holistic():
+    return mp_holistic.Holistic(
+        min_detection_confidence=0.3,
+        min_tracking_confidence=0.3,
+    )
+
+
+holistic = _create_holistic()
 
 camera = cv2.VideoCapture(0, cv2.CAP_DSHOW)
 
@@ -55,38 +64,79 @@ last_gesture = ""
 BBOX_OFFSET = 1
 
 
+def release_camera():
+    """Safely release the active webcam handle under the detector lock."""
+    global camera
+    with _detector_lock:
+        if camera is not None:
+            camera.release()
+            camera = None
+
+
+def open_camera():
+    """Open the default webcam cleanly and read warm-up frames under the lock."""
+    global camera
+    with _detector_lock:
+        if camera is not None:
+            camera.release()
+        camera = cv2.VideoCapture(0, cv2.CAP_DSHOW)
+        time.sleep(0.35)
+        for _ in range(8):
+            camera.read()
+        return camera
+
+
+def _run_holistic(rgb_image):
+    """Run MediaPipe Holistic and recreate the graph once if timestamp state breaks."""
+    global holistic
+    try:
+        return holistic.process(rgb_image)
+    except ValueError:
+        try:
+            holistic.close()
+        except Exception:
+            pass
+        holistic = _create_holistic()
+        return holistic.process(rgb_image)
+
+
 def process_frame():
-    ret, frame = camera.read()
     global last_gesture
 
-    if not ret or frame is None:
-        placeholder = np.zeros((480, 640, 3), dtype=np.uint8)
-        cv2.putText(
-            placeholder,
-            "Ishara: Waiting for webcam...",
-            (110, 240),
-            cv2.FONT_HERSHEY_SIMPLEX,
-            0.95,
-            (255, 255, 255),
-            2,
-            cv2.LINE_AA,
-        )
-        return placeholder, placeholder, placeholder, placeholder, last_gesture
+    with _detector_lock:
+        if camera is None or not camera.isOpened():
+            ret, frame = False, None
+        else:
+            ret, frame = camera.read()
 
-    original = frame.copy()
-    crop_bg = np.zeros(frame.shape, dtype=np.uint8)
-    skeleton_canvas = np.zeros(frame.shape, dtype=np.uint8)
+        if not ret or frame is None:
+            placeholder = np.zeros((480, 640, 3), dtype=np.uint8)
+            cv2.putText(
+                placeholder,
+                "Waiting for webcam...",
+                (110, 240),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.95,
+                (255, 255, 255),
+                2,
+                cv2.LINE_AA,
+            )
+            return placeholder, placeholder, placeholder, placeholder, last_gesture
 
-    rgb_image = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
-    rgb_image.flags.writeable = False
-    mp_results = holistic.process(rgb_image)
-    rgb_image.flags.writeable = True
-    annotated = cv2.cvtColor(rgb_image, cv2.COLOR_RGB2BGR)
+        original = frame.copy()
+        crop_bg = np.zeros(frame.shape, dtype=np.uint8)
+        skeleton_canvas = np.zeros(frame.shape, dtype=np.uint8)
 
-    render_landmarks(annotated, mp_results)
-    render_landmarks(skeleton_canvas, mp_results)
+        rgb_image = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+        rgb_image.flags.writeable = False
+        mp_results = _run_holistic(rgb_image)
+        rgb_image.flags.writeable = True
+        annotated = cv2.cvtColor(rgb_image, cv2.COLOR_RGB2BGR)
 
-    yolo_results = gesture_model(skeleton_canvas)
+        render_landmarks(annotated, mp_results)
+        render_landmarks(skeleton_canvas, mp_results)
+
+        yolo_results = gesture_model(skeleton_canvas)
     rendered_pred = np.squeeze(yolo_results.render())
     height, width = rendered_pred.shape[:2]
 

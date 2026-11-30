@@ -101,7 +101,7 @@ def serve_team_json():
 
 @app.route("/")
 def root():
-    gesture_detector.camera.release()
+    gesture_detector.release_camera()
     if get_current_user():
         return redirect(url_for("home"))
     return redirect(url_for("login"))
@@ -110,20 +110,20 @@ def root():
 @app.route("/home")
 @login_required
 def home():
-    gesture_detector.camera.release()
+    gesture_detector.release_camera()
     return render_template("home.html")
 
 
 @app.route("/about")
 def about():
-    gesture_detector.camera.release()
+    gesture_detector.release_camera()
     return render_template("about.html")
 
 
 @app.route("/modes")
 @login_required
 def modes():
-    gesture_detector.camera.release()
+    gesture_detector.release_camera()
     return render_template("modes.html")
 
 
@@ -136,9 +136,7 @@ def get_current_gesture():
 @app.route("/sign-translator")
 @login_required
 def sign_translator():
-    gesture_detector.camera = cv2.VideoCapture(0, cv2.CAP_DSHOW)
-    for _ in range(8):
-        gesture_detector.camera.read()
+    gesture_detector.open_camera()
     user = get_current_user()
     history = auth_db.get_user_translations(user["id"], limit=10)
     return render_template("sign_translator.html", gesture=current_gesture, history=history)
@@ -188,7 +186,7 @@ def camera_feed():
 @app.route("/speech-to-text")
 @login_required
 def speech_to_text():
-    gesture_detector.camera.release()
+    gesture_detector.release_camera()
     user = get_current_user()
     history = auth_db.get_user_translations(user["id"], limit=10)
     return render_template("speech_to_text.html", history=history)
@@ -212,7 +210,7 @@ def translations():
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
-    gesture_detector.camera.release()
+    gesture_detector.release_camera()
     if get_current_user():
         return redirect(url_for("home"))
     if request.method == "POST":
@@ -232,7 +230,7 @@ def login():
 
 @app.route("/signup", methods=["GET", "POST"])
 def signup():
-    gesture_detector.camera.release()
+    gesture_detector.release_camera()
     if get_current_user():
         return redirect(url_for("home"))
     if request.method == "POST":
@@ -282,7 +280,7 @@ def signup():
 
 @app.route("/logout")
 def logout():
-    gesture_detector.camera.release()
+    gesture_detector.release_camera()
     session.clear()
     return redirect(url_for("login"))
 
@@ -290,7 +288,7 @@ def logout():
 @app.route("/profile")
 @login_required
 def profile():
-    gesture_detector.camera.release()
+    gesture_detector.release_camera()
     user = get_current_user()
     saved_items = auth_db.get_user_translations(user["id"], limit=20)
     return render_template(

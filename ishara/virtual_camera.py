@@ -7,7 +7,7 @@ import pyvirtualcam as pvc
 
 ISHARA_DIR = os.path.dirname(os.path.abspath(__file__))
 VCAM_WEIGHTS_PATH = os.path.join(ISHARA_DIR, "weights", "sign_vcam", "best.pt")
-CAMERA_TITLE = "Ishara Virtual Camera"
+CAMERA_TITLE = "Real-Time Translator (Voice & Sign) Virtual Camera"
 FRAME_WIDTH = 1280
 FRAME_HEIGHT = 720
 FRAME_FPS = 30
@@ -95,6 +95,9 @@ def annotate_vcam_frame(frame):
     font_scale = 1.35
     thickness = 2
     (text_width, text_height), _ = cv2.getTextSize(caption, font, font_scale, thickness)
+    while text_width > FRAME_WIDTH - 80 and font_scale > 0.65:
+        font_scale -= 0.1
+        (text_width, text_height), _ = cv2.getTextSize(caption, font, font_scale, thickness)
     x = max(20, int((FRAME_WIDTH - text_width) / 2))
     y = FRAME_HEIGHT - int((90 - text_height) / 2)
     cv2.putText(
