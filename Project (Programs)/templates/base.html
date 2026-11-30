@@ -80,6 +80,9 @@
                         const linkedinHtml = m.linkedin
                             ? `<a class="linkedin-btn" href="${m.linkedin}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>`
                             : '';
+                        const roleHtml = m.role
+                            ? `<span class="member-role">${m.role}</span>`
+                            : '';
                         return `
                             <article class="member-card">
                                 <div class="member-photo-wrap">
@@ -88,7 +91,7 @@
                                 </div>
                                 <div class="member-info">
                                     <h3>${m.name}</h3>
-                                    <span class="member-role">${m.role}</span>
+                                    ${roleHtml}
                                     ${linkedinHtml}
                                 </div>
                             </article>`;

@@ -6,14 +6,15 @@
 
 ---
 
-## Our Team (Cactus)
+## Our Team
 
-- **Mohamed Elalfy** — Model & AI Lead
-- **Akram El-Naqer** — Backend & Virtual Camera
-- **Mai** — UI/UX Design & Frontend
-- **Shahd Kharboush** — Dataset & Model Training
-- **Tasneem** — Hardware & Camera Integration
-- **Yasmin Ashraf** — Documentation & QA Testing
+- **Mohamed Elalfy**
+- **Akram Ata**
+- **Mai Ahmed**
+- **Shahd Kharboush**
+- **Tasneem Tharwat**
+- **Yasmin Ashraf**
+- **Rania Hassan**
 
 Team metadata is stored in [team.json](team.json) with photo slots at `assets/team/<firstname>.jpg`.
 
@@ -67,7 +68,7 @@ TEST_USER_PASSWORD=
 
 ### 2. Custom University Background & Team Photos
 - University background image: `assets/university-bg.jpg` (referenced in `Project (Programs)/static/theme.css` with neutral fallback `#eef2f5`).
-- Team member photos: `assets/team/<firstname>.jpg` (`mohamed.jpg`, `akram.jpg`, `mai.jpg`, `shahd.jpg`, `tasneem.jpg`, `yasmin.jpg`), configured in `team.json`.
+- Team member photos: `assets/team/<firstname>.jpg` (`mohamed.jpg`, `akram.jpg`, `mai.jpg`, `shahd.jpg`, `tasneem.jpg`, `yasmin.jpg`, `rania.jpg`), configured in `team.json`.
 
 ### 3. Run the Web Application
 ```powershell
