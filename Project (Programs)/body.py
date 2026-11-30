@@ -1,108 +1,110 @@
+import os
 import cv2
 import mediapipe as mp
 import numpy as np
 import torch
 
-#create mediapipe instance
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+WEIGHTS_PATH = os.path.join(BASE_DIR, "signLang", "weights", "best.pt")
+
+# Create MediaPipe instance
 mp_drawing = mp.solutions.drawing_utils
 mp_drawing_styles = mp.solutions.drawing_styles
 mp_holistic = mp.solutions.holistic
 
-#initialize mediapipe instance
+# Initialize MediaPipe Holistic
 holistic = mp_holistic.Holistic(
     min_detection_confidence=0.3,
-    min_tracking_confidence=0.3)
+    min_tracking_confidence=0.3,
+)
 
-# #initialize webcam
+# Initialize webcam
+cap = cv2.VideoCapture(0, cv2.CAP_DSHOW)
 
-cap = cv2.VideoCapture(0,cv2.CAP_DSHOW)
+# Load YOLOv5 model (avoid force_reload network dependency if already cached)
+hub_cache_dir = os.path.join(torch.hub.get_dir(), "ultralytics_yolov5_master")
+use_force_reload = not os.path.isdir(hub_cache_dir)
+model = torch.hub.load(
+    "ultralytics/yolov5",
+    "custom",
+    path=WEIGHTS_PATH,
+    force_reload=use_force_reload,
+    trust_repo=True,
+)
 
-model = torch.hub.load('ultralytics/yolov5', 
-                       'custom', 
-                       path='signLang/weights/best.pt' ,force_reload=True)
 
-# Draw landmarks on the image
 def draw_landmarks(image, results):
-    # Drawing landmarks for left hand
     mp_drawing.draw_landmarks(
-            image, 
-            results.left_hand_landmarks, 
-            mp_holistic.HAND_CONNECTIONS, 
-            mp_drawing_styles.get_default_hand_landmarks_style())
-
-    # Drawing landmarks for right hand
+        image,
+        results.left_hand_landmarks,
+        mp_holistic.HAND_CONNECTIONS,
+        mp_drawing_styles.get_default_hand_landmarks_style(),
+    )
     mp_drawing.draw_landmarks(
-            image, 
-            results.right_hand_landmarks, 
-            mp_holistic.HAND_CONNECTIONS, 
-            mp_drawing_styles.get_default_hand_landmarks_style())
-
-    #Drawing landmarks for pose
+        image,
+        results.right_hand_landmarks,
+        mp_holistic.HAND_CONNECTIONS,
+        mp_drawing_styles.get_default_hand_landmarks_style(),
+    )
     mp_drawing.draw_landmarks(
-            image, 
-            results.pose_landmarks, 
-            mp_holistic.POSE_CONNECTIONS, 
-            mp_drawing_styles.get_default_pose_landmarks_style())
-
+        image,
+        results.pose_landmarks,
+        mp_holistic.POSE_CONNECTIONS,
+        mp_drawing_styles.get_default_pose_landmarks_style(),
+    )
     return image
+
 
 letter = ""
 offset = 1
 
-#collect data
+
 def collectData():
     ret, frame = cap.read()
     global letter
 
-    # Make a copy of the original image and empty black images
+    if not ret or frame is None:
+        placeholder = np.zeros((480, 640, 3), dtype=np.uint8)
+        cv2.putText(
+            placeholder,
+            "Waiting for webcam...",
+            (150, 240),
+            cv2.FONT_HERSHEY_SIMPLEX,
+            1.0,
+            (255, 255, 255),
+            2,
+            cv2.LINE_AA,
+        )
+        return placeholder, placeholder, placeholder, placeholder, letter
+
     original = frame.copy()
     crop_bg = np.zeros(frame.shape, dtype=np.uint8)
     black = np.zeros(frame.shape, dtype=np.uint8)
-    
+
     image = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
     image.flags.writeable = False
-
-    # Holistic of the given image is stored in result variable
     results = holistic.process(image)
-
     image.flags.writeable = True
     image = cv2.cvtColor(image, cv2.COLOR_RGB2BGR)
-        
 
-    # Draw landmarks on the image
     draw_landmarks(image, results)
     draw_landmarks(black, results)
 
-    
-    # Show output of the image with landmarks
-    results = model(black)
-    pred_img = np.squeeze(results.render())
-    
-    #crop the predicted image bbox from the pytorch result
-    #print the class when 70% confidence is reached in pytorch
-    for result in results.pandas().xyxy[0].iterrows():
-        if result[1]['confidence'] > 0.8:
-            
-            #To get the coordinates of the bounding box
-            x1 = int(result[1]['xmin'])-offset
-            y1 = int(result[1]['ymin'])-offset
-            x2 = int(result[1]['xmax'])+offset
-            y2 = int(result[1]['ymax'])+offset 
-            
-            #To prevent the coordinates from going out of bounds
-            if x1 < 0 or y1 < 0 or x2 < 0 or y2 < 0:
-                x1 = int(result[1]['xmin'])
-                y1 = int(result[1]['ymin'])
-                x2 = int(result[1]['xmax'])
-                y2 = int(result[1]['ymax'])
-            
-            #To crop the image
+    yolo_results = model(black)
+    pred_img = np.squeeze(yolo_results.render())
+    h, w = pred_img.shape[:2]
+
+    for result in yolo_results.pandas().xyxy[0].iterrows():
+        if result[1]["confidence"] > 0.8:
+            x1 = max(0, int(result[1]["xmin"]) - offset)
+            y1 = max(0, int(result[1]["ymin"]) - offset)
+            x2 = min(w, int(result[1]["xmax"]) + offset)
+            y2 = min(h, int(result[1]["ymax"]) + offset)
+
             crop_img = pred_img[y1:y2, x1:x2]
             crop_bg[y1:y2, x1:x2] = crop_img
-            
-            #To print the class
-            name=result[1]['name']
-            ret = True
-            return image, pred_img,original,crop_bg,name
-    return image, pred_img,original,crop_bg,letter
 
+            name = result[1]["name"]
+            return image, pred_img, original, crop_bg, name
+
+    return image, pred_img, original, crop_bg, letter

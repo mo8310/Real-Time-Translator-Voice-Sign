@@ -1,77 +1,106 @@
+import os
 from urllib.parse import quote_plus
 from pymongo import MongoClient
+from pymongo.errors import PyMongoError
 
-# MongoDB connection string
-user=quote_plus("PASSWORD")
+# MongoDB connection string (replace "URL" with a real MongoDB URI to enable accounts)
+MONGO_URI = os.environ.get("MONGO_URI", "URL")
+user = quote_plus("PASSWORD")
 
-client=MongoClient("URL")
-db=client["login_info"]
-col=db["login0"]
+_configured = MONGO_URI not in ("", "URL")
+client = MongoClient(MONGO_URI, serverSelectionTimeoutMS=2000) if _configured else None
+db = client["login_info"] if client else None
+col = db["login0"] if db else None
 
-#Validate email and password
-def validate(email,password): 
-    if email and password:
-        data=data=col.find_one({"email":email,"password":password})
-        if data:
-            return True
-        else:
-            return False
-    else:
+
+def validate(email, password):
+    if not col or not email or not password:
         return False
-    
-#Insert data into database
-def insert(name,email,password,disability,role,dob,slink,glink,llink,bio,gender): 
+    try:
+        data = col.find_one({"email": email, "password": password})
+        return bool(data)
+    except PyMongoError:
+        return False
+
+
+def insert(name, email, password, disability, role, dob, slink, glink, llink, bio, gender):
+    if not col:
+        return False
     if name and check(email) and password and disability and role:
-        query={"name":name,
-               "email":email,
-               "password":password,
-               "disability":disability,
-               "role":role,
-               "dob":dob,
-               "slink":slink,
-               "glink":glink,
-               "llink":llink,
-               "bio":bio,
-               "gender":gender}
-        col.insert_one(query)
-        return True
-    else:
-        return False
-    
-#Update data in database
-def update(name,email,disability,role,dob,slink,llink,glink,bio,gender):
-    if not check(email):
-        if name and email :
-            col.update_many({"email":email}, {"$set":{"name":name,"disability":disability,"role":role,"dob":dob,"slink":slink,"glink":glink,"llink":llink,"bio":bio,"gender":gender}})
+        query = {
+            "name": name,
+            "email": email,
+            "password": password,
+            "disability": disability,
+            "role": role,
+            "dob": dob,
+            "slink": slink,
+            "glink": glink,
+            "llink": llink,
+            "bio": bio,
+            "gender": gender,
+        }
+        try:
+            col.insert_one(query)
             return True
-        else:
+        except PyMongoError:
             return False
-    else:
+    return False
+
+
+def update(name, email, disability, role, dob, slink, llink, glink, bio, gender):
+    if not col or not name or not email:
+        return False
+    if not check(email):
+        try:
+            col.update_many(
+                {"email": email},
+                {
+                    "$set": {
+                        "name": name,
+                        "disability": disability,
+                        "role": role,
+                        "dob": dob,
+                        "slink": slink,
+                        "glink": glink,
+                        "llink": llink,
+                        "bio": bio,
+                        "gender": gender,
+                    }
+                },
+            )
+            return True
+        except PyMongoError:
+            return False
+    return False
+
+
+def updatepwd(email, password):
+    if not col or not password or not email:
+        return False
+    if not check(email):
+        try:
+            col.update_many({"email": email}, {"$set": {"password": password}})
+            return True
+        except PyMongoError:
+            return False
+    return False
+
+
+def check(email):
+    if not col or not email:
+        return False
+    try:
+        data = col.find_one({"email": email})
+        return data is None
+    except PyMongoError:
         return False
 
-def updatepwd(email,password):
-    if not check(email):
-        if password and email :
-            col.update_many({"email":email}, {"$set":{"password":password}})
-            return True
-        else:
-            return False
-    else:
-        return False
-    
-#Check if email already exists
-def check(email): 
-    if email:
-        data=col.find_one({"email":email})
-        if data:
-            return False
-        else:
-            return True
-        
-#show all data in database
-def show(email): 
-    if email:
-        data=col.find_one({"email":email},{"_id":0})
-        return data
-    else:
-        return False
+
+def show(email):
+    if not col or not email:
+        return None
+    try:
+        return col.find_one({"email": email}, {"_id": 0})
+    except PyMongoError:
+        return None

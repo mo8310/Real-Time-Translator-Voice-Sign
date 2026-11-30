@@ -1,106 +1,82 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Audio Translate</title>
-    <link rel="stylesheet" href="../static/audio.css">
-    <link rel="stylesheet" href="../static/style.css">
-    <link rel="stylesheet" href="../static/index.css">
-    <link href="https://fonts.googleapis.com/css2?family=Cuprum&family=Merriweather:ital,wght@1,300&family=Montserrat&family=Open+Sans&family=Roboto&family=Sacramento&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Carattere&display=swap" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans&display=swap" rel="stylesheet">
-    <script src="https://kit.fontawesome.com/872673ab28.js" crossorigin="anonymous"></script>
-    <script src="https://ddkb.in/VGhpcyBwcm9qZWN0IGlzIGRldmVsb3BlZCBhbmQgb3duZWQgYnkgRGV2YW5hbmQgYW5kIGhpcyB0ZWFtIG1lbWJlcnMgRGhpbmVzaCBLb21lc2ggVmVsdXJ1IEJhbGFqaQ=="></script>
-    <link rel="icon" href="../static/img/favicon_1.ico">
+{% extends "base.html" %}
+{% block title %}Voice to Text | Cactus Team{% endblock %}
 
-</head>
-<body>
-    <!-- Navigation Bar -->
-    <div class="nav_head">  
-        <div class="nav_title"><h1 style="margin-top:15px ;">Realtime Sign Language Translator</h1></div>
-        <div class="icons">
-            <ul class="header-list">
-                <li class="header-list-elements"><a class="link-tag" id="profile_page" href='./profile'>Profile</a></li>
-                <li class="header-list-elements"><a class="link-tag" href="/about">About</a></li>
-                <li class="header-list-elements"><a class="link-tag" href="/home">Home</a></li>
-                <li class="header-list-elements"><a class="link-tag" href="https://github.com/Deva0813/Realtime-Communication-System" target="_blank" ><i class="fa-brands fa-github"></i></a></li>
-            </ul>        
+{% block body %}
+<section class="glass-card">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <span class="hero-pill"><i class="fa-solid fa-microphone"></i> Speech Recognition</span>
+            <h2 class="section-heading mb-1">Voice to Text Converter</h2>
+            <p class="section-subtitle mb-0">
+                Click the microphone button and allow browser microphone access to transcribe speech live.
+            </p>
         </div>
+        <a href="/home" class="btn-secondary-cactus">
+            <i class="fa-solid fa-arrow-left"></i> Back to Home
+        </a>
     </div>
-    <!-- Navigation Bar Ends -->
-    <!-- Main Body -->
-    <h1>Voice to Text Converter</h1>
-    <div class="audio_main">
 
-        <div class="audio_cont">
-
-            <div class="audio_img">
-
-                <h1>Click to Start</h1>
-                <a id="click_to_record"><img src="../static/img/mic_3.jpg" alt="mic" ></a>
-                <br>
-                <a onclick="clr()" class="an" >Clear</a> <br>   
-                <a href="/home" class="an" >Stop Translate</a>
+    <div class="translator-grid">
+        <div class="panel-box align-items-center justify-content-center text-center gap-3">
+            <span class="panel-label">Microphone Control</span>
+            <button id="click_to_record" type="button" class="mic-btn" title="Start Voice Recognition">
+                <img src="{{ url_for('static', filename='img/mic_3.jpg') }}" alt="Start Recording">
+            </button>
+            <p id="mic_status" class="text-muted small mb-0">Click the microphone to start listening</p>
+            <div class="d-flex flex-wrap gap-2 justify-content-center mt-2">
+                <button type="button" onclick="clr()" class="btn-secondary-cactus">
+                    <i class="fa-solid fa-eraser"></i> Clear Text
+                </button>
             </div>
-
-            <div class="audio_msg">
-                <div class="message_span">
-                    <span id="txt_msg">
-                        Click on the mic button to start.
-                    </span>  
-                </div>
-            </div>
-
         </div>
 
+        <div class="panel-box">
+            <span class="panel-label">Live Transcript</span>
+            <div class="transcript-box">
+                <span id="txt_msg">Click on the microphone button to start.</span>
+            </div>
+        </div>
     </div>
-    <!-- Main Body Ends -->
+</section>
+{% endblock %}
 
-    <!-- Footer -->
-    <p id="copyrights" style="color: #474E68; font-size:15px; width:100; text-align:center;"></p>
-    </footer>
-    <!-- Footer Ends -->
+{% block scripts %}
+<script>
+    const recordBtn = document.getElementById('click_to_record');
+    const statusEl = document.getElementById('mic_status');
+    const msgEl = document.getElementById('txt_msg');
 
-    <script>
-        const d = new Date();
-        document.getElementById("copyrights").innerHTML ="Copyright © "+ d.getFullYear();
-        //Translating the text
-        click_to_record.addEventListener('click',function(){
-            var speech = true;
-            window.SpeechRecognition = window.webkitSpeechRecognition;
-        
-            const recognition = new SpeechRecognition();
-            recognition.interimResults = true;
-        
-            recognition.addEventListener('result', e => {
-                const transcript = Array.from(e.results)
-                    .map(result => result[0])
-                    .map(result => result.transcript)
-                    .join('')
-        
-                document.getElementById("txt_msg").innerHTML = transcript;
-                console.log(transcript);
-            });
-            recognition.continuous = true;
-            recognition.start();
-            /* if (speech == true) {
-                recognition.start();
-            } */
-        })
+    recordBtn.addEventListener('click', function () {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRecognition) {
+            statusEl.textContent = "Speech recognition is not supported in this browser. Try Chrome or Edge.";
+            return;
+        }
 
-        function clr(){
-            var txt = document.getElementById("txt_msg")
-            txt.innerHTML="Text Cleared click the mic button to start again..."
-        }        
-    </script>
+        const recognition = new SpeechRecognition();
+        recognition.interimResults = true;
+        recognition.continuous = true;
 
-<!-- copyrigths:
-Devanand
-Dhinesh -->
+        recognition.addEventListener('start', function () {
+            statusEl.textContent = "Listening... speak clearly into your microphone.";
+        });
 
-</body>
-</html>
+        recognition.addEventListener('result', function (e) {
+            const transcript = Array.from(e.results)
+                .map(function (result) { return result[0].transcript; })
+                .join('');
+            msgEl.textContent = transcript;
+        });
+
+        recognition.addEventListener('error', function (e) {
+            statusEl.textContent = "Microphone error: " + e.error;
+        });
+
+        recognition.start();
+    });
+
+    function clr() {
+        msgEl.textContent = "Text cleared. Click the microphone button to start again.";
+    }
+</script>
+{% endblock %}

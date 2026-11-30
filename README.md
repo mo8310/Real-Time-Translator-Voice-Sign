@@ -1,63 +1,83 @@
-# Real-time-Sign-Language-Translator
-This program is developed to solve the communication barrier between Normal person and specially abled using Deep learning . This Application can be used as virtual camera in any video conference application.
+# Real-Time Sign Language Translator & Virtual Camera (Cactus Team Edition)
 
-## **PROJECT TITLE** :
-### _Real-Time Communication System Powered by AI for Specially Abled_
+An AI-powered communication assistant that recognizes sign language gestures from a live webcam feed (MediaPipe Holistic + YOLOv5) and provides both a web interface (sign-to-text & browser speech-to-text) and an OBS-backed virtual camera feed (`SignCam.py`) for video conferencing apps.
 
-![RTCS](https://user-images.githubusercontent.com/90745606/204100434-34d345e7-5a26-4895-9773-9c4ac85ab9c6.png)
+> **Attribution:** Based on the original open-source project **Real-Time Communication System Powered by AI for Specially Abled** by **Deva0813** — [github.com/Deva0813/Real-time-Sign-Language-Translator-Virtual-Camera](https://github.com/Deva0813/Real-time-Sign-Language-Translator-Virtual-Camera).
 
-<hr>
+---
 
-## 👩‍💻 TEAM ID : PNT2022TMID22290
-#### TEAM DETAILS :
-**TEAM LEADER** &nbsp;&nbsp;- _Devanand M_<br>
-**TEAM MEMBER** - _Dhinesh M_<br>
-**TEAM MEMBER** - _Komesh S_<br>
-**TEAM MEMBER** - _Veluru Balaji_<br>
+## Our Team (Cactus Team)
 
-<hr>
+- **Mohamed Elalfy**
+- **Akram El-Naqer**
+- **Mai**
+- **Shahd Kharboush**
+- **Tasneem**
+- **Yasmin Ashraf**
 
-## 📄 PROJECT DETAILS 
-#### PROJECT DESCRIPTION :
-&nbsp;&nbsp;&nbsp;&nbsp;In our society, we have people with disabilities. The technology is developing day by day but no significant developments are undertaken for the betterment of these people. Communications between deaf-mute and a normal person has always been a challenging task. It is very difficult for mute people to convey their message to normal people. Since normal people are not trained on hand sign language. In emergency times conveying their message is very difficult. The human hand has remained a popular choice to convey information in situations where other forms like speech cannot be used. Voice Conversion System with Hand Gesture Recognition and translation will be very useful to have a proper conversation between a normal person and an impaired person in any language.
+---
 
-&nbsp;&nbsp;&nbsp;&nbsp;The project aims to develop a system that converts the sign language into a human hearing voice in the desired language to convey a message to normal people, as well as convert speech into understandable sign language for the deaf and dumb. We are making use of a convolution neural network to create a model that is trained on different hand gestures. An app is built which uses this model. This app enables deaf and dumb people to convey their information using signs which get converted to human-understandable language and speech is given as output.
+## Original Project Authors & License
 
-#### TECHNICAL ARCHITECTURE :
-![modelCNN](https://user-images.githubusercontent.com/90745606/202712666-61999119-10e6-45dd-a7a8-7d234a2debf0.png)
+This repository preserves the original [LICENSE](LICENSE) (GNU GPL v3.0) and credits the original authors (**Team ID: `PNT2022TMID22290`**):
 
-<hr>
+- **Devanand M** — Team Leader
+- **Dhinesh M** — Team Member
+- **Komesh S** — Team Member
+- **Veluru Balaji** — Team Member
 
-## 💾 INSTALLATION & OUTPUT PREVIEW 
-### 💿 INSTALLATION :
-#### To install required libraries :
-```ps
-pip install -r requirements.txt
+Original Demo Video: [YouTube Demo](https://www.youtube.com/watch?v=O6DDeSUXrNs)
+
+---
+
+## How the Project Works
+
+1. **Camera Input (`OpenCV`)**: Captures live frames from the local webcam (`cv2.VideoCapture(0, cv2.CAP_DSHOW)`).
+2. **Landmark Extraction (`MediaPipe Holistic`)**: Detects pose, left-hand, and right-hand landmarks and renders them onto a black canvas so gesture recognition focuses on skeletal motion rather than background clutter.
+3. **Gesture Classification (`YOLOv5` / PyTorch)**:
+   - The web translator (`Project (Programs)/body.py` -> `signLang/weights/best.pt`) recognizes 17 sign classes (`Hello`, `Thank you`, `I love you`, `Yes`, `Please`, `Sorry`, `Bye`, `No`, `How are you`, `I am fine`, `Help`, `Bathroom`, `What`, `Stop`, `Friend`, `Which`, `Who`).
+   - The virtual camera (`Project (Programs)/SignCam.py` -> `modelS/weights/best.pt`) recognizes 23 sign classes (adding `I`, `You`, `Eat`, `Again`, `More`, `How`, `You're Welcome`).
+4. **Web UI (`Project (Programs)/app.py`, Flask)**:
+   - `/home`: Overview, architecture, and Cactus Team section.
+   - `/choice`: Choose between **Sign-to-Text** (`/translate`) and **Voice-to-Text** (`/audio`).
+   - `/translate`: Streams `/video` (MJPEG) and polls `/label` for live recognized sign text.
+   - `/audio`: Uses the browser Web Speech API (`SpeechRecognition` / `webkitSpeechRecognition`) to transcribe spoken audio to text.
+   - `/about`: Cactus Team and Original Project Credits.
+   - `/`, `/signup`, `/profile`: Account routes backed by `backend/mongo.py` and `backend/fpwd.py` (optional; guest access to `/home` works without database credentials).
+5. **Virtual Camera (`Project (Programs)/SignCam.py`)**: Uses `pyvirtualcam` + **OBS Virtual Camera** to output a `1280x720 @ 30fps` video stream with recognized sign captions overlaid at the bottom of the frame.
+
+---
+
+## Background Image Configuration
+
+Place your university background image at:
+
+```text
+assets/university-bg.jpg
 ```
-#### To install pytorch :
-```ps
-pip3 install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu117
+
+The CSS rule in `Project (Programs)/static/theme.css` (`--page-bg-image: url("/assets/university-bg.jpg");`) loads this file via the `/assets/<filename>` route in `app.py` and falls back to a neutral `#eef2f5` color when the file is absent.
+
+---
+
+## Setup & Running Locally (Windows)
+
+### 1. Prerequisites
+- Python 3.10 (virtual environment located at `Project (Programs)/.venv`)
+- **OBS Studio** installed (for the OBS Virtual Camera backend used by `pyvirtualcam`)
+- A working webcam
+
+### 2. Run the Web Application
+```powershell
+cd "Project (Programs)"
+.\.venv\Scripts\python.exe app.py
 ```
-### To install Nvidia CUDA and CNNtoolkit
-```ps
-Download form the official site
+Then open **http://127.0.0.1:5000/home** (or `http://127.0.0.1:5000/` for the login screen).
+
+### 3. Run the Virtual Camera
+Close any browser tab currently streaming `/translate` first so the webcam is free, then run:
+```powershell
+cd "Project (Programs)"
+.\.venv\Scripts\python.exe SignCam.py
 ```
-#### To run the flask app :
-```ps
-python app.py
-```
-#### To run the virtual camera :
-```ps
-python SignCam.py
-```
-##### Note : You have to install OBS software to utilize the functions of virtual sign language camera.
-
-### 📤 OUTPUT PREVIEW :
-
-![ezgif com-gif-maker](https://user-images.githubusercontent.com/90745606/202739626-e46a25ea-a6d3-44d0-933e-6429f41413d1.gif)
-<br>
-
-##### DEMO-SITE : <a href="https://deva0813.github.io/rtcsys/">Link</a>&nbsp;(This is just a demo site and the video translate is an illustration of actual convertion and other features works properly.)
-
-#### Demo Video : <a href="https://www.youtube.com/watch?v=O6DDeSUXrNs">Link</a>
-
+In Zoom, Google Meet, or Microsoft Teams, open **Video Settings -> Camera** and select **OBS Virtual Camera**.
