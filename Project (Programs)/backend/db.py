@@ -7,7 +7,7 @@ from dotenv import load_dotenv
 BACKEND_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_DIR = os.path.dirname(BACKEND_DIR)
 REPO_ROOT = os.path.dirname(PROJECT_DIR)
-DB_PATH = os.environ.get("QCATS_DB_PATH", os.path.join(PROJECT_DIR, "qcats.db"))
+DB_PATH = os.environ.get("ISHARA_DB_PATH", os.path.join(PROJECT_DIR, "ishara.db"))
 
 
 def _connect():
@@ -84,7 +84,7 @@ def seed_users_from_env():
 
     test_email = (os.environ.get("TEST_USER_EMAIL") or "").strip().lower()
     test_password = os.environ.get("TEST_USER_PASSWORD") or ""
-    test_name = (os.environ.get("TEST_USER_NAME") or "QCats Test User").strip()
+    test_name = (os.environ.get("TEST_USER_NAME") or "Ishara Test User").strip()
     if test_email and test_password:
         if not get_user_by_email(test_email):
             create_user(

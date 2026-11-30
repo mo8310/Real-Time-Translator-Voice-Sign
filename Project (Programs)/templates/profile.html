@@ -1,26 +1,26 @@
 {% extends "base.html" %}
-{% block title %}Profile | QCats{% endblock %}
+{% block title %}Profile | Ishara{% endblock %}
 
 {% block body %}
 <section class="glass-card">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
         <div>
-            <span class="hero-pill"><i class="fa-solid fa-user"></i> QCats Account</span>
+            <span class="hero-pill"><i class="fa-solid fa-user"></i> Ishara Account</span>
             <h2 class="section-heading mb-0">{{ userinfo.name }}'s Profile</h2>
         </div>
         <div class="d-flex flex-wrap gap-2">
-            <button id="view_profile" type="button" class="btn-secondary-qcats">Profile &amp; History</button>
-            <button id="edit" type="button" class="btn-secondary-qcats">Edit Profile</button>
-            <button id="change_password" type="button" class="btn-secondary-qcats">Change Password</button>
-            <a href="/logout" class="btn-primary-qcats">Log Out</a>
+            <button id="view_profile" type="button" class="btn-secondary-ishara">Profile &amp; History</button>
+            <button id="edit" type="button" class="btn-secondary-ishara">Edit Profile</button>
+            <button id="change_password" type="button" class="btn-secondary-ishara">Change Password</button>
+            <a href="/logout" class="btn-primary-ishara">Log Out</a>
         </div>
     </div>
 
     {% if notice %}
-    <div class="alert-qcats alert-success-qcats">{{ notice }}</div>
+    <div class="alert-ishara alert-success-ishara">{{ notice }}</div>
     {% endif %}
     {% if error %}
-    <div class="alert-qcats alert-danger-qcats">{{ error }}</div>
+    <div class="alert-ishara alert-danger-ishara">{{ error }}</div>
     {% endif %}
 
     <div id="profile-panel">
@@ -68,7 +68,7 @@
             <div class="feature-card">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h3 class="mb-0">Your Saved Translations</h3>
-                    <button type="button" id="clear-history-btn" class="btn-secondary-qcats"
+                    <button type="button" id="clear-history-btn" class="btn-secondary-ishara"
                         style="padding: 6px 14px; font-size: 0.82rem;">Clear</button>
                 </div>
                 <ul class="history-list" id="profile-history">
@@ -93,13 +93,13 @@
             <form action="/update" method="post">
                 <div class="grid-2">
                     <div>
-                        <label class="form-label-qcats" for="inputName">Name</label>
-                        <input type="text" class="form-control-qcats" id="inputName" name="name"
+                        <label class="form-label-ishara" for="inputName">Name</label>
+                        <input type="text" class="form-control-ishara" id="inputName" name="name"
                             value="{{ userinfo.name }}" required>
                     </div>
                     <div>
-                        <label class="form-label-qcats" for="inputRole">Role</label>
-                        <select class="form-select-qcats" id="inputRole" name="role">
+                        <label class="form-label-ishara" for="inputRole">Role</label>
+                        <select class="form-select-ishara" id="inputRole" name="role">
                             <option value="Student" {% if userinfo.role=='Student' %}selected{% endif %}>Student
                             </option>
                             <option value="Teacher" {% if userinfo.role=='Teacher' %}selected{% endif %}>Teacher
@@ -111,8 +111,8 @@
                         </select>
                     </div>
                     <div>
-                        <label class="form-label-qcats" for="inputDisability">Communication Preference</label>
-                        <select class="form-select-qcats" id="inputDisability" name="disability">
+                        <label class="form-label-ishara" for="inputDisability">Communication Preference</label>
+                        <select class="form-select-ishara" id="inputDisability" name="disability">
                             <option value="Sign Language User" {% if userinfo.preference=='Sign Language User'
                                 %}selected{% endif %}>Sign Language User</option>
                             <option value="Speech / Hearing User" {% if userinfo.preference=='Speech / Hearing User'
@@ -120,29 +120,29 @@
                         </select>
                     </div>
                     <div>
-                        <label class="form-label-qcats" for="dob">Date of Birth</label>
-                        <input type="date" class="form-control-qcats" id="dob" name="dob" value="{{ userinfo.dob }}">
+                        <label class="form-label-ishara" for="dob">Date of Birth</label>
+                        <input type="date" class="form-control-ishara" id="dob" name="dob" value="{{ userinfo.dob }}">
                     </div>
                     <div>
-                        <label class="form-label-qcats" for="gender">Gender</label>
-                        <select class="form-select-qcats" id="gender" name="gender">
+                        <label class="form-label-ishara" for="gender">Gender</label>
+                        <select class="form-select-ishara" id="gender" name="gender">
                             <option value="">Prefer not to say</option>
                             <option value="Male" {% if userinfo.gender=='Male' %}selected{% endif %}>Male</option>
                             <option value="Female" {% if userinfo.gender=='Female' %}selected{% endif %}>Female</option>
                         </select>
                     </div>
                     <div>
-                        <label class="form-label-qcats" for="llink">LinkedIn URL</label>
-                        <input type="url" class="form-control-qcats" id="llink" name="llink"
+                        <label class="form-label-ishara" for="llink">LinkedIn URL</label>
+                        <input type="url" class="form-control-ishara" id="llink" name="llink"
                             value="{{ userinfo.linkedin }}" placeholder="https://www.linkedin.com/in/...">
                     </div>
                 </div>
                 <div class="mt-3">
-                    <label class="form-label-qcats" for="bio">Bio</label>
-                    <textarea class="form-textarea-qcats" id="bio" name="bio">{{ userinfo.bio }}</textarea>
+                    <label class="form-label-ishara" for="bio">Bio</label>
+                    <textarea class="form-textarea-ishara" id="bio" name="bio">{{ userinfo.bio }}</textarea>
                 </div>
                 <div class="mt-3">
-                    <button type="submit" class="btn-primary-qcats">Save Changes</button>
+                    <button type="submit" class="btn-primary-ishara">Save Changes</button>
                 </div>
             </form>
         </div>
@@ -153,21 +153,21 @@
             <h3 class="mb-3">Change Password</h3>
             <form action="/changepass" method="post">
                 <div class="mb-3">
-                    <label class="form-label-qcats" for="current_password">Current Password</label>
-                    <input type="password" class="form-control-qcats" id="current_password" name="current_password"
+                    <label class="form-label-ishara" for="current_password">Current Password</label>
+                    <input type="password" class="form-control-ishara" id="current_password" name="current_password"
                         required>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label-qcats" for="new_password">New Password (min 8 characters)</label>
-                    <input type="password" class="form-control-qcats" id="new_password" name="new_password"
+                    <label class="form-label-ishara" for="new_password">New Password (min 8 characters)</label>
+                    <input type="password" class="form-control-ishara" id="new_password" name="new_password"
                         minlength="8" required>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label-qcats" for="confirm_password">Confirm New Password</label>
-                    <input type="password" class="form-control-qcats" id="confirm_password" name="confirm_password"
+                    <label class="form-label-ishara" for="confirm_password">Confirm New Password</label>
+                    <input type="password" class="form-control-ishara" id="confirm_password" name="confirm_password"
                         minlength="8" required>
                 </div>
-                <button type="submit" class="btn-primary-qcats">Update Password</button>
+                <button type="submit" class="btn-primary-ishara">Update Password</button>
             </form>
         </div>
     </div>

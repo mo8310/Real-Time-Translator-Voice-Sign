@@ -9,16 +9,16 @@ receiver = ""
 otp_code = ""
 
 
-def sendmail(email, subject="QCats Account Notice", body_text=""):
+def sendmail(email, subject="Ishara Account Notice", body_text=""):
     global receiver
     if not sender or not pwd:
         return False
     receiver = email
     message = EmailMessage()
-    message["From"] = f"QCats <{sender}>"
+    message["From"] = f"Ishara <{sender}>"
     message["To"] = receiver
     message["Subject"] = subject
-    message.set_content(body_text or "Hello,\n\nThank you for using QCats.\n")
+    message.set_content(body_text or "Hello,\n\nThank you for using Ishara.\n")
 
     server = None
     try:

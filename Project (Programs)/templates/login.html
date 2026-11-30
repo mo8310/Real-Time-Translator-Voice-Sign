@@ -1,38 +1,38 @@
 {% extends "base.html" %}
-{% block title %}Log In | QCats{% endblock %}
+{% block title %}Log In | Ishara{% endblock %}
 
 {% block body %}
 <div class="glass-card auth-card">
     <form name="logIn" action="/login" method="post">
         <div class="text-center mb-4">
-            <span class="hero-pill"><i class="fa-solid fa-lock"></i> QCats Account</span>
-            <h2 class="section-heading mb-1">Sign In to QCats</h2>
+            <span class="hero-pill"><i class="fa-solid fa-lock"></i> Ishara Account</span>
+            <h2 class="section-heading mb-1">Sign In to Ishara</h2>
             <p class="text-muted small mb-0">Log in with your account to access the translator and your saved history.
             </p>
         </div>
 
         {% if error %}
-        <div class="alert-qcats alert-danger-qcats">{{ error }}</div>
+        <div class="alert-ishara alert-danger-ishara">{{ error }}</div>
         {% endif %}
 
         <div class="mb-3">
-            <label for="email" class="form-label-qcats">Email</label>
-            <input type="email" id="email" name="email" class="form-control-qcats"
+            <label for="email" class="form-label-ishara">Email</label>
+            <input type="email" id="email" name="email" class="form-control-ishara"
                 placeholder="Enter your email address" value="{{ email or '' }}" required>
         </div>
 
         <div class="mb-3">
-            <label for="password" class="form-label-qcats">Password</label>
-            <input type="password" id="password" name="password" class="form-control-qcats"
+            <label for="password" class="form-label-ishara">Password</label>
+            <input type="password" id="password" name="password" class="form-control-ishara"
                 placeholder="Enter your password" required>
         </div>
 
         <div class="d-grid gap-2 mt-4">
-            <button class="btn-primary-qcats" type="submit">Log In</button>
+            <button class="btn-primary-ishara" type="submit">Log In</button>
         </div>
 
         <div class="text-center mt-3 small text-muted">
-            New to QCats? <a href="/signup">Create an account</a>
+            New to Ishara? <a href="/signup">Create an account</a>
         </div>
     </form>
 </div>

@@ -1,19 +1,19 @@
 {% extends "base.html" %}
-{% block title %}Voice to Text | QCats{% endblock %}
+{% block title %}Voice to Text | Ishara{% endblock %}
 
 {% block body %}
 <section class="glass-card">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
         <div>
-            <span class="hero-pill"><i class="fa-solid fa-microphone"></i> QCats Speech Recognition</span>
+            <span class="hero-pill"><i class="fa-solid fa-microphone"></i> Ishara Speech Recognition</span>
             <h2 class="section-heading mb-1">Voice to Text Converter</h2>
             <p class="section-subtitle mb-0">
                 Click the microphone button to transcribe speech live, and save transcripts to your account.
             </p>
         </div>
         <div class="d-flex flex-wrap gap-2">
-            <a href="/choice" class="btn-secondary-qcats">Switch Mode</a>
-            <a href="/home" class="btn-secondary-qcats">
+            <a href="/choice" class="btn-secondary-ishara">Switch Mode</a>
+            <a href="/home" class="btn-secondary-ishara">
                 <i class="fa-solid fa-arrow-left"></i> Back to Home
             </a>
         </div>
@@ -27,10 +27,10 @@
             </button>
             <p id="mic_status" class="text-muted small mb-0">Click the microphone to start listening</p>
             <div class="d-flex flex-wrap gap-2 justify-content-center mt-2">
-                <button type="button" onclick="saveTranscript()" class="btn-primary-qcats">
+                <button type="button" onclick="saveTranscript()" class="btn-primary-ishara">
                     <i class="fa-solid fa-bookmark"></i> Save Transcript
                 </button>
-                <button type="button" onclick="clr()" class="btn-secondary-qcats">
+                <button type="button" onclick="clr()" class="btn-secondary-ishara">
                     <i class="fa-solid fa-eraser"></i> Clear
                 </button>
             </div>

@@ -1,19 +1,19 @@
 {% extends "base.html" %}
-{% block title %}Live Sign Translation | QCats{% endblock %}
+{% block title %}Live Sign Translation | Ishara{% endblock %}
 
 {% block body %}
 <section class="glass-card">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
         <div>
-            <span class="hero-pill"><i class="fa-solid fa-video"></i> QCats Live Camera</span>
+            <span class="hero-pill"><i class="fa-solid fa-video"></i> Ishara Live Camera</span>
             <h2 class="section-heading mb-1">Sign Language to Text</h2>
             <p class="section-subtitle mb-0">
                 Perform a supported sign in view of your webcam. Recognized signs are saved to your account.
             </p>
         </div>
         <div class="d-flex flex-wrap gap-2">
-            <a href="/choice" class="btn-secondary-qcats">Switch Mode</a>
-            <a href="/home" class="btn-secondary-qcats">
+            <a href="/choice" class="btn-secondary-ishara">Switch Mode</a>
+            <a href="/home" class="btn-secondary-ishara">
                 <i class="fa-solid fa-stop"></i> Stop &amp; Return Home
             </a>
         </div>
@@ -23,7 +23,7 @@
         <div class="panel-box">
             <span class="panel-label">Webcam &amp; Landmark Overlay</span>
             <div class="video-frame">
-                <img src="{{ url_for('video') }}" alt="QCats Live Webcam Stream">
+                <img src="{{ url_for('video') }}" alt="Ishara Live Webcam Stream">
             </div>
         </div>
 

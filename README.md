@@ -1,8 +1,8 @@
-# QCats — Real-Time Sign Language Translator & Virtual Camera
+# Ishara — Real-Time Sign Language Translator & Virtual Camera
 
-**QCats** is an AI-powered sign language communication platform built with MediaPipe Holistic, YOLOv5, Flask, and OBS Virtual Camera (`SignCam.py`). Users sign up and log in with `bcrypt`-hashed credentials, translate sign gestures from a live webcam into text, transcribe speech in the browser, save their own translation history, or stream captioned video into video conferencing apps.
+**Ishara** is an AI-powered sign language communication platform built with MediaPipe Holistic, YOLOv5, Flask, and OBS Virtual Camera (`SignCam.py`). Users sign up and log in with `bcrypt`-hashed credentials, translate sign gestures from a live webcam into text, transcribe speech in the browser, save their own translation history, or stream captioned video into video conferencing apps.
 
-> **Credit:** QCats is adapted and maintained by our team, based on the original project by **Deva0813** — [github.com/Deva0813/Real-time-Sign-Language-Translator-Virtual-Camera](https://github.com/Deva0813/Real-time-Sign-Language-Translator-Virtual-Camera).
+> **Credit:** Ishara is adapted and maintained by our team, based on the original project by **Deva0813** — [github.com/Deva0813/Real-time-Sign-Language-Translator-Virtual-Camera](https://github.com/Deva0813/Real-time-Sign-Language-Translator-Virtual-Camera).
 
 ---
 
@@ -32,7 +32,7 @@ Original Demo Video: [YouTube Demo](https://www.youtube.com/watch?v=O6DDeSUXrNs)
 
 ---
 
-## How QCats Works
+## How Ishara Works
 
 1. **Camera Input (`OpenCV`)**: Captures live webcam frames (`cv2.VideoCapture(0, cv2.CAP_DSHOW)`).
 2. **Landmark Extraction (`MediaPipe Holistic`)**: Extracts pose, left-hand, and right-hand landmarks onto a clean black canvas before classification.
@@ -40,7 +40,7 @@ Original Demo Video: [YouTube Demo](https://www.youtube.com/watch?v=O6DDeSUXrNs)
    - Web translator ([Project (Programs)/body.py](Project%20(Programs)/body.py) → `signLang/weights/best.pt`): 17 sign classes.
    - Virtual camera ([Project (Programs)/SignCam.py](Project%20(Programs)/SignCam.py) → `modelS/weights/best.pt`): 23 sign classes.
 4. **Accounts & Database ([Project (Programs)/backend/db.py](Project%20(Programs)/backend/db.py))**:
-   - Local SQLite database (`Project (Programs)/qcats.db`) storing users, `bcrypt`-hashed passwords, profiles, and per-user translation logs.
+   - Local SQLite database (`Project (Programs)/ishara.db`) storing users, `bcrypt`-hashed passwords, profiles, and per-user translation logs.
    - On first startup, reads `ADMIN_EMAIL` and `ADMIN_PASSWORD` from `.env` to create the `Alfy` admin account if not already present.
 5. **Web UI ([Project (Programs)/app.py](Project%20(Programs)/app.py), Flask)**:
    - `/login` & `/signup` & `/logout`: Required authentication before accessing the translator.

@@ -96,7 +96,7 @@ def collectData():
             image = original
             cv2.rectangle(image, (0, CAM_HEIGHT - 90), (CAM_WIDTH, CAM_HEIGHT), (20, 30, 38), -1)
 
-            detected_text = "QCats Virtual Camera | Show a gesture"
+            detected_text = "Ishara Virtual Camera | Show a gesture"
             for result in yolo_results.pandas().xyxy[0].iterrows():
                 if result[1]["confidence"] > 0.90:
                     detected_text = str(result[1]["name"])

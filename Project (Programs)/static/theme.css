@@ -1,5 +1,5 @@
 /*
- * QCats — Unified Theme & Responsive Layout
+ * Ishara — Unified Theme & Responsive Layout
  * Single place to change the university background image and fallback color.
  */
 :root {
@@ -199,7 +199,7 @@ img {
 }
 
 /* Buttons */
-.btn-primary-qcats {
+.btn-primary-ishara {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -217,13 +217,13 @@ img {
     transition: transform 0.15s ease, box-shadow 0.2s ease;
 }
 
-.btn-primary-qcats:hover {
+.btn-primary-ishara:hover {
     color: #ffffff;
     transform: translateY(-1px);
     box-shadow: 0 8px 22px rgba(20, 122, 92, 0.34);
 }
 
-.btn-secondary-qcats {
+.btn-secondary-ishara {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -240,7 +240,7 @@ img {
     transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.btn-secondary-qcats:hover {
+.btn-secondary-ishara:hover {
     background: #ffffff;
     border-color: var(--accent);
     color: var(--accent);
@@ -597,9 +597,9 @@ img {
     margin: 28px auto;
 }
 
-.form-control-qcats,
-.form-select-qcats,
-.form-textarea-qcats {
+.form-control-ishara,
+.form-select-ishara,
+.form-textarea-ishara {
     width: 100%;
     padding: 11px 14px;
     border-radius: 10px;
@@ -611,19 +611,19 @@ img {
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.form-control-qcats:focus,
-.form-select-qcats:focus,
-.form-textarea-qcats:focus {
+.form-control-ishara:focus,
+.form-select-ishara:focus,
+.form-textarea-ishara:focus {
     border-color: var(--accent);
     box-shadow: 0 0 0 3px rgba(20, 122, 92, 0.14);
 }
 
-.form-textarea-qcats {
+.form-textarea-ishara {
     min-height: 110px;
     resize: vertical;
 }
 
-.form-label-qcats {
+.form-label-ishara {
     display: block;
     font-size: 0.88rem;
     font-weight: 600;
@@ -631,7 +631,7 @@ img {
     margin-bottom: 6px;
 }
 
-.alert-qcats {
+.alert-ishara {
     padding: 11px 15px;
     border-radius: 10px;
     font-size: 0.92rem;
@@ -639,13 +639,13 @@ img {
     margin-bottom: 14px;
 }
 
-.alert-success-qcats {
+.alert-success-ishara {
     background: #dcfce7;
     color: #166534;
     border: 1px solid #bbf7d0;
 }
 
-.alert-danger-qcats {
+.alert-danger-ishara {
     background: #fee2e2;
     color: #991b1b;
     border: 1px solid #fecaca;

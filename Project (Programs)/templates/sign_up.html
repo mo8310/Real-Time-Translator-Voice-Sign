@@ -1,41 +1,41 @@
 {% extends "base.html" %}
-{% block title %}Sign Up | QCats{% endblock %}
+{% block title %}Sign Up | Ishara{% endblock %}
 
 {% block body %}
 <div class="glass-card auth-card">
     <form name="sign-form" action="/signup" method="post">
         <div class="text-center mb-4">
-            <span class="hero-pill"><i class="fa-solid fa-user-plus"></i> Create QCats Account</span>
+            <span class="hero-pill"><i class="fa-solid fa-user-plus"></i> Create Ishara Account</span>
             <h2 class="section-heading mb-1">Sign Up</h2>
-            <p class="text-muted small mb-0">Create your personal QCats account to use the translator and save your
+            <p class="text-muted small mb-0">Create your personal Ishara account to use the translator and save your
                 data.</p>
         </div>
 
         {% if error %}
-        <div class="alert-qcats alert-danger-qcats">{{ error }}</div>
+        <div class="alert-ishara alert-danger-ishara">{{ error }}</div>
         {% endif %}
 
         <div class="mb-3">
-            <label for="name" class="form-label-qcats">Full Name</label>
-            <input type="text" id="name" name="name" class="form-control-qcats" placeholder="Enter your name"
+            <label for="name" class="form-label-ishara">Full Name</label>
+            <input type="text" id="name" name="name" class="form-control-ishara" placeholder="Enter your name"
                 value="{{ username or '' }}" required>
         </div>
 
         <div class="mb-3">
-            <label for="email" class="form-label-qcats">Email</label>
-            <input type="email" id="email" name="email" class="form-control-qcats"
+            <label for="email" class="form-label-ishara">Email</label>
+            <input type="email" id="email" name="email" class="form-control-ishara"
                 placeholder="Enter your email address" value="{{ email or '' }}" required>
         </div>
 
         <div class="mb-3">
-            <label for="password" class="form-label-qcats">Password (min 8 characters)</label>
-            <input type="password" id="password" name="password" class="form-control-qcats" minlength="8"
+            <label for="password" class="form-label-ishara">Password (min 8 characters)</label>
+            <input type="password" id="password" name="password" class="form-control-ishara" minlength="8"
                 placeholder="Create a password" required>
         </div>
 
         <div class="mb-3">
-            <label for="inputRole" class="form-label-qcats">Role</label>
-            <select class="form-select-qcats" id="inputRole" name="inputRole" required>
+            <label for="inputRole" class="form-label-ishara">Role</label>
+            <select class="form-select-ishara" id="inputRole" name="inputRole" required>
                 <option value="Student">Student</option>
                 <option value="Teacher">Teacher</option>
                 <option value="Software Engineer">Software Engineer</option>
@@ -43,16 +43,16 @@
         </div>
 
         <div class="mb-3">
-            <label for="inputDisability" class="form-label-qcats">Communication Preference</label>
-            <select class="form-select-qcats" id="inputDisability" name="inputDisability" required>
+            <label for="inputDisability" class="form-label-ishara">Communication Preference</label>
+            <select class="form-select-ishara" id="inputDisability" name="inputDisability" required>
                 <option value="Sign Language User">Sign Language User</option>
                 <option value="Speech / Hearing User">Speech / Hearing User</option>
             </select>
         </div>
 
         <div class="mb-3">
-            <label for="gender" class="form-label-qcats">Gender</label>
-            <select class="form-select-qcats" id="gender" name="gender">
+            <label for="gender" class="form-label-ishara">Gender</label>
+            <select class="form-select-ishara" id="gender" name="gender">
                 <option value="">Prefer not to say</option>
                 <option value="Male">Male</option>
                 <option value="Female">Female</option>
@@ -60,7 +60,7 @@
         </div>
 
         <div class="d-grid gap-2 mt-4">
-            <button class="btn-primary-qcats" type="submit">Create Account</button>
+            <button class="btn-primary-ishara" type="submit">Create Account</button>
         </div>
 
         <div class="text-center mt-3 small text-muted">

@@ -6,4 +6,4 @@ Place team member photos here using lowercase first names matching team.json:
 - tasneem.jpg
 - yasmin.jpg
 
-Until photos are uploaded, the QCats UI displays clean initials avatars.
+Until photos are uploaded, the Ishara UI displays clean initials avatars.
