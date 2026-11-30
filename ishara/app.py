@@ -137,6 +137,8 @@ def get_current_gesture():
 @login_required
 def sign_translator():
     gesture_detector.camera = cv2.VideoCapture(0, cv2.CAP_DSHOW)
+    for _ in range(8):
+        gesture_detector.camera.read()
     user = get_current_user()
     history = auth_db.get_user_translations(user["id"], limit=10)
     return render_template("sign_translator.html", gesture=current_gesture, history=history)
