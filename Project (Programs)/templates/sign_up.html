@@ -1,48 +1,41 @@
 {% extends "base.html" %}
-{% block title %}Sign Up | Real-Time Sign Language Translator — Cactus Team{% endblock %}
-
-{% block nav_links %}
-<li><a href="/home">Home</a></li>
-<li><a href="/choice">Translate</a></li>
-<li><a href="/about">About &amp; Team</a></li>
-<li><a href="/">Login</a></li>
-<li>
-    <a href="https://github.com/Deva0813/Real-time-Sign-Language-Translator-Virtual-Camera" target="_blank" rel="noopener noreferrer" title="Original GitHub Repository">
-        <i class="fa-brands fa-github"></i>
-    </a>
-</li>
-{% endblock %}
+{% block title %}Sign Up | QCats{% endblock %}
 
 {% block body %}
 <div class="glass-card auth-card">
     <form name="sign-form" action="/signup" method="post">
-        <div class="text-center mb-3">
-            <span class="hero-pill"><i class="fa-solid fa-user-plus"></i> Create Account</span>
+        <div class="text-center mb-4">
+            <span class="hero-pill"><i class="fa-solid fa-user-plus"></i> Create QCats Account</span>
             <h2 class="section-heading mb-1">Sign Up</h2>
-            <p class="text-muted small mb-0">Register an account or open the translator directly as a guest.</p>
+            <p class="text-muted small mb-0">Create your personal QCats account to use the translator and save your
+                data.</p>
         </div>
 
-        <div id="form_alerts"></div>
+        {% if error %}
+        <div class="alert-qcats alert-danger-qcats">{{ error }}</div>
+        {% endif %}
 
         <div class="mb-3">
-            <label for="name" class="form-label-cactus">Full Name</label>
-            <input type="text" id="name" name="name" class="form-control-cactus" placeholder="Enter your name" value="{{username or ''}}" required>
-        </div>
-
-        <div class="mb-3">
-            <label for="email" class="form-label-cactus">Email</label>
-            <input type="email" id="email" name="email" class="form-control-cactus" placeholder="Enter your email address" value="{{email or ''}}" required>
-        </div>
-
-        <div class="mb-3">
-            <label for="password" class="form-label-cactus">Password</label>
-            <input type="password" id="password" name="password" class="form-control-cactus" placeholder="Enter your password" required>
+            <label for="name" class="form-label-qcats">Full Name</label>
+            <input type="text" id="name" name="name" class="form-control-qcats" placeholder="Enter your name"
+                value="{{ username or '' }}" required>
         </div>
 
         <div class="mb-3">
-            <label for="inputRole" class="form-label-cactus">Role</label>
-            <select class="form-select-cactus" id="inputRole" name="inputRole" required>
-                <option value="">Select role</option>
+            <label for="email" class="form-label-qcats">Email</label>
+            <input type="email" id="email" name="email" class="form-control-qcats"
+                placeholder="Enter your email address" value="{{ email or '' }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="password" class="form-label-qcats">Password (min 8 characters)</label>
+            <input type="password" id="password" name="password" class="form-control-qcats" minlength="8"
+                placeholder="Create a password" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="inputRole" class="form-label-qcats">Role</label>
+            <select class="form-select-qcats" id="inputRole" name="inputRole" required>
                 <option value="Student">Student</option>
                 <option value="Teacher">Teacher</option>
                 <option value="Software Engineer">Software Engineer</option>
@@ -50,74 +43,29 @@
         </div>
 
         <div class="mb-3">
-            <label for="inputDisability" class="form-label-cactus">Communication Preference</label>
-            <select class="form-select-cactus" id="inputDisability" name="inputDisability" required>
-                <option value="">Select preference</option>
+            <label for="inputDisability" class="form-label-qcats">Communication Preference</label>
+            <select class="form-select-qcats" id="inputDisability" name="inputDisability" required>
                 <option value="Sign Language User">Sign Language User</option>
                 <option value="Speech / Hearing User">Speech / Hearing User</option>
             </select>
         </div>
 
         <div class="mb-3">
-            <label for="gender" class="form-label-cactus">Gender</label>
-            <select class="form-select-cactus" id="gender" name="gender">
-                <option value="">Select gender</option>
+            <label for="gender" class="form-label-qcats">Gender</label>
+            <select class="form-select-qcats" id="gender" name="gender">
+                <option value="">Prefer not to say</option>
                 <option value="Male">Male</option>
                 <option value="Female">Female</option>
             </select>
         </div>
 
         <div class="d-grid gap-2 mt-4">
-            <button class="btn-primary-cactus" type="submit">Sign Up</button>
-            <a class="btn-secondary-cactus" href="/home">Continue Without Account</a>
+            <button class="btn-primary-qcats" type="submit">Create Account</button>
         </div>
 
         <div class="text-center mt-3 small text-muted">
-            Already registered? <a href="/">Log In</a>
-        </div>
-    </form>
-
-    <form name="otp-form" action="/otp" method="post" hidden>
-        <div class="text-center mb-3">
-            <h2 class="section-heading mb-1">Enter OTP</h2>
-            <p class="text-muted small mb-0">Enter the verification code sent to your email.</p>
-        </div>
-        <div id="form_alert"></div>
-        <div class="mb-3">
-            <label for="otp" class="form-label-cactus">Verification Code</label>
-            <input type="text" id="otp" name="otp" class="form-control-cactus text-center" placeholder="Enter OTP" value="{{otp or ''}}" required>
-        </div>
-        <div class="d-grid gap-2 mt-3">
-            <button class="btn-primary-cactus" type="submit">Confirm</button>
+            Already have an account? <a href="/login">Log In</a>
         </div>
     </form>
 </div>
-{% endblock %}
-
-{% block scripts %}
-<script>
-    const signForm = document.forms['sign-form'];
-    const otpForm = document.forms['otp-form'];
-    const alertsEl = document.getElementById('form_alerts');
-    const otpAlertEl = document.getElementById('form_alert');
-    const acceptState = "{{ accept or '' }}";
-
-    if (acceptState === "otp") {
-        signForm.hidden = true;
-        otpForm.hidden = false;
-    } else if (acceptState === "success") {
-        signForm.hidden = true;
-        otpForm.hidden = false;
-        otpAlertEl.innerHTML = "<div class='alert-cactus alert-success-cactus'>Account created successfully. Redirecting to login...</div>";
-        setTimeout(function () { window.location.href = "/"; }, 1200);
-    } else if (acceptState === "failed") {
-        alertsEl.innerHTML = "<div class='alert-cactus alert-danger-cactus'>Please fill in all required fields.</div>";
-    } else if (acceptState === "exist") {
-        alertsEl.innerHTML = "<div class='alert-cactus alert-danger-cactus'>An account with this email already exists (or database is unavailable).</div>";
-    } else if (acceptState === "otp-failed") {
-        signForm.hidden = true;
-        otpForm.hidden = false;
-        otpAlertEl.innerHTML = "<div class='alert-cactus alert-danger-cactus'>Invalid OTP. Please try again.</div>";
-    }
-</script>
 {% endblock %}

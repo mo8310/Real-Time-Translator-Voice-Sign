@@ -1,34 +1,34 @@
 {% extends "base.html" %}
-{% block title %}Choose Mode | Real-Time Sign Language Translator{% endblock %}
+{% block title %}Choose Mode | QCats{% endblock %}
 
 {% block body %}
 <section class="glass-card">
     <div class="text-center">
-        <span class="hero-pill"><i class="fa-solid fa-sliders"></i> Translation Mode</span>
+        <span class="hero-pill"><i class="fa-solid fa-sliders"></i> QCats Modes</span>
         <h2 class="section-heading">Choose How You Want to Communicate</h2>
         <p class="section-subtitle mx-auto">
             Select live camera sign recognition to translate hand gestures into text,
-            or switch to voice-to-text for spoken conversation.
+            or switch to voice-to-text for spoken captions.
         </p>
     </div>
 
     <div class="choice-grid">
         <a class="choice-card" href="/translate">
             <h3>Sign Language to Text</h3>
-            <img src="{{ url_for('static', filename='img/splppl.jpg') }}" alt="Sign Language Translation">
+            <img src="{{ url_for('static', filename='img/splppl.jpg') }}" alt="QCats Sign Language to Text">
             <p class="text-muted mb-3">
                 Uses your webcam, MediaPipe Holistic landmarks, and YOLOv5 to recognize sign gestures live.
             </p>
-            <span class="btn-primary-cactus"><i class="fa-solid fa-video"></i> Open Sign Translator</span>
+            <span class="btn-primary-qcats"><i class="fa-solid fa-video"></i> Open Sign Translator</span>
         </a>
 
         <a class="choice-card" href="/audio">
             <h3>Speech to Text</h3>
-            <img src="{{ url_for('static', filename='img/normalppl.jpg') }}" alt="Voice to Text">
+            <img src="{{ url_for('static', filename='img/normalppl.jpg') }}" alt="QCats Speech to Text">
             <p class="text-muted mb-3">
                 Uses your microphone and browser speech recognition to display live spoken captions.
             </p>
-            <span class="btn-primary-cactus"><i class="fa-solid fa-microphone"></i> Open Voice Captions</span>
+            <span class="btn-primary-qcats"><i class="fa-solid fa-microphone"></i> Open Voice Captions</span>
         </a>
     </div>
 </section>

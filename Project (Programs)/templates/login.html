@@ -1,127 +1,39 @@
 {% extends "base.html" %}
-{% block title %}Log In | Real-Time Sign Language Translator — Cactus Team{% endblock %}
-
-{% block nav_links %}
-<li><a href="/home">Home</a></li>
-<li><a href="/choice">Translate</a></li>
-<li><a href="/about">About &amp; Team</a></li>
-<li><a href="/signup">Sign Up</a></li>
-<li>
-    <a href="https://github.com/Deva0813/Real-time-Sign-Language-Translator-Virtual-Camera" target="_blank" rel="noopener noreferrer" title="Original GitHub Repository">
-        <i class="fa-brands fa-github"></i>
-    </a>
-</li>
-{% endblock %}
+{% block title %}Log In | QCats{% endblock %}
 
 {% block body %}
 <div class="glass-card auth-card">
-    <form name="logIn" action="/validate" method="post">
-        <div class="text-center mb-3">
-            <span class="hero-pill"><i class="fa-solid fa-seedling"></i> Cactus Team</span>
-            <h2 class="section-heading mb-1">Welcome Back</h2>
-            <p class="text-muted small mb-0">Sign in to your account or continue directly to the translator.</p>
+    <form name="logIn" action="/login" method="post">
+        <div class="text-center mb-4">
+            <span class="hero-pill"><i class="fa-solid fa-lock"></i> QCats Account</span>
+            <h2 class="section-heading mb-1">Sign In to QCats</h2>
+            <p class="text-muted small mb-0">Log in with your account to access the translator and your saved history.
+            </p>
         </div>
 
-        <div id="form_alerts"></div>
+        {% if error %}
+        <div class="alert-qcats alert-danger-qcats">{{ error }}</div>
+        {% endif %}
 
         <div class="mb-3">
-            <label for="email" class="form-label-cactus">Email</label>
-            <input type="email" id="email" name="email" class="form-control-cactus" placeholder="Enter your email address" value="{{email or ''}}" required>
+            <label for="email" class="form-label-qcats">Email</label>
+            <input type="email" id="email" name="email" class="form-control-qcats"
+                placeholder="Enter your email address" value="{{ email or '' }}" required>
         </div>
 
         <div class="mb-3">
-            <label for="password" class="form-label-cactus">Password</label>
-            <input type="password" id="password" name="password" class="form-control-cactus" placeholder="Enter your password" value="{{password or ''}}" required>
+            <label for="password" class="form-label-qcats">Password</label>
+            <input type="password" id="password" name="password" class="form-control-qcats"
+                placeholder="Enter your password" required>
         </div>
 
         <div class="d-grid gap-2 mt-4">
-            <button class="btn-primary-cactus" type="submit">Log In</button>
-            <a class="btn-secondary-cactus" href="/home">
-                <i class="fa-solid fa-arrow-right"></i> Continue Without Login
-            </a>
+            <button class="btn-primary-qcats" type="submit">Log In</button>
         </div>
 
         <div class="text-center mt-3 small text-muted">
-            Forgot password? <a href="/forgot">Reset here</a><br>
-            Don't have an account? <a href="/signup">Create one</a>
-        </div>
-    </form>
-
-    <form name="ForgotPassword" action="/forgotpass" method="post" hidden>
-        <div class="text-center mb-3">
-            <h2 class="section-heading mb-1">Password Recovery</h2>
-            <p class="text-muted small mb-0">Enter your registered email to request your password.</p>
-        </div>
-        <div id="form_alert"></div>
-        <div class="mb-3">
-            <label for="f_email" class="form-label-cactus">Email</label>
-            <input type="email" id="f_email" name="f_email" class="form-control-cactus" placeholder="Enter your email address" value="{{email or ''}}" required>
-        </div>
-        <div class="d-grid gap-2 mt-3">
-            <button class="btn-primary-cactus" type="submit">Send Request</button>
-            <a class="btn-secondary-cactus" href="/">Back to Log In</a>
+            New to QCats? <a href="/signup">Create an account</a>
         </div>
     </form>
 </div>
-{% endblock %}
-
-{% block scripts %}
-<script>
-    const loginForm = document.forms['logIn'];
-    const forgotForm = document.forms['ForgotPassword'];
-    const alertsEl = document.getElementById('form_alerts');
-    const forgotAlertEl = document.getElementById('form_alert');
-
-    function storeUserInfo() {
-        const userName = "{{ userinfo['name'] if userinfo else '' }}";
-        const userEmail = "{{ userinfo['email'] if userinfo else '' }}";
-        const userRole = "{{ userinfo['role'] if userinfo else '' }}";
-        const userDisability = "{{ userinfo['disability'] if userinfo else '' }}";
-        const userdob = "{{ userinfo['dob'] if userinfo else '' }}";
-        const slink = "{{ userinfo['slink'] if userinfo else '' }}";
-        const glink = "{{ userinfo['glink'] if userinfo else '' }}";
-        const llink = "{{ userinfo['llink'] if userinfo else '' }}";
-        const bio = "{{ userinfo['bio'] if userinfo else '' }}";
-        const gender = "{{ userinfo['gender'] if userinfo else '' }}";
-
-        if (userName && userEmail) {
-            const userInfo = {
-                name: userName,
-                email: userEmail,
-                role: userRole,
-                disability: userDisability,
-                dob: userdob,
-                slink: slink,
-                glink: glink,
-                llink: llink,
-                bio: bio,
-                gender: gender
-            };
-            localStorage.setItem('isLoggedIn', true);
-            localStorage.setItem('user', JSON.stringify(userInfo));
-        }
-    }
-
-    const acceptState = "{{ accept or '' }}";
-
-    if (acceptState === "success") {
-        alertsEl.innerHTML = "<div class='alert-cactus alert-success-cactus'>Signed in successfully. Redirecting...</div>";
-        storeUserInfo();
-        setTimeout(function () { window.location.href = "/home"; }, 900);
-    } else if (acceptState === "failed") {
-        alertsEl.innerHTML = "<div class='alert-cactus alert-danger-cactus'>Invalid email or password, or database not configured.</div>";
-    } else if (acceptState === "forgot") {
-        loginForm.hidden = true;
-        forgotForm.hidden = false;
-    } else if (acceptState === "sent") {
-        forgotAlertEl.innerHTML = "<div class='alert-cactus alert-success-cactus'>Password sent to your email.</div>";
-        loginForm.hidden = true;
-        forgotForm.hidden = false;
-        setTimeout(function () { window.location.href = "/"; }, 1800);
-    } else if (acceptState === "not") {
-        forgotAlertEl.innerHTML = "<div class='alert-cactus alert-danger-cactus'>Account not found.</div>";
-        loginForm.hidden = true;
-        forgotForm.hidden = false;
-    }
-</script>
 {% endblock %}

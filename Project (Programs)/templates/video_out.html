@@ -1,26 +1,29 @@
 {% extends "base.html" %}
-{% block title %}Live Sign Translation | Cactus Team{% endblock %}
+{% block title %}Live Sign Translation | QCats{% endblock %}
 
 {% block body %}
 <section class="glass-card">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
         <div>
-            <span class="hero-pill"><i class="fa-solid fa-video"></i> Live Camera Feed</span>
+            <span class="hero-pill"><i class="fa-solid fa-video"></i> QCats Live Camera</span>
             <h2 class="section-heading mb-1">Sign Language to Text</h2>
             <p class="section-subtitle mb-0">
-                Perform a supported sign in view of your camera. Detected gestures appear on the right.
+                Perform a supported sign in view of your webcam. Recognized signs are saved to your account.
             </p>
         </div>
-        <a href="/home" class="btn-secondary-cactus">
-            <i class="fa-solid fa-stop"></i> Stop &amp; Return Home
-        </a>
+        <div class="d-flex flex-wrap gap-2">
+            <a href="/choice" class="btn-secondary-qcats">Switch Mode</a>
+            <a href="/home" class="btn-secondary-qcats">
+                <i class="fa-solid fa-stop"></i> Stop &amp; Return Home
+            </a>
+        </div>
     </div>
 
     <div class="translator-grid">
         <div class="panel-box">
             <span class="panel-label">Webcam &amp; Landmark Overlay</span>
             <div class="video-frame">
-                <img src="{{ url_for('video') }}" alt="Live Webcam Sign Language Stream">
+                <img src="{{ url_for('video') }}" alt="QCats Live Webcam Stream">
             </div>
         </div>
 
@@ -29,9 +32,21 @@
             <div class="prediction-box">
                 <span id="txt" class="prediction-text">{{ txt if txt else "--" }}</span>
             </div>
-            <p class="text-muted small mt-3 mb-0">
-                Powered by MediaPipe Holistic landmark detection and the trained YOLOv5 gesture model.
-            </p>
+            <div class="mt-3">
+                <span class="panel-label">Your Recent Saved Signs</span>
+                <ul class="history-list" id="sign-history">
+                    {% if history %}
+                    {% for item in history %}
+                    <li class="history-item">
+                        <span>{{ item.content }}</span>
+                        <span class="history-badge">{{ item.mode }}</span>
+                    </li>
+                    {% endfor %}
+                    {% else %}
+                    <li class="text-muted small">No saved translations yet.</li>
+                    {% endif %}
+                </ul>
+            </div>
         </div>
     </div>
 </section>
@@ -43,9 +58,24 @@
         fetch('/label')
             .then(function (response) { return response.json(); })
             .then(function (data) {
-                document.getElementById("txt").textContent = data || "--";
+                if (typeof data === 'string') {
+                    document.getElementById("txt").textContent = data || "--";
+                }
             })
-            .catch(function () {});
+            .catch(function () { });
     }, 500);
+
+    setInterval(function () {
+        fetch('/history')
+            .then(function (response) { return response.json(); })
+            .then(function (data) {
+                const list = document.getElementById("sign-history");
+                if (!data.items || !data.items.length) return;
+                list.innerHTML = data.items.slice(0, 8).map(function (item) {
+                    return `<li class="history-item"><span>${item.content}</span><span class="history-badge">${item.mode}</span></li>`;
+                }).join('');
+            })
+            .catch(function () { });
+    }, 3000);
 </script>
 {% endblock %}

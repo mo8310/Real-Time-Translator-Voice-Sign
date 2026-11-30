@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Mohamed Elalfy",
+    "role": "Model & AI Lead",
+    "photo": "/assets/team/mohamed.jpg",
+    "linkedin": ""
+  },
+  {
+    "name": "Akram El-Naqer",
+    "role": "Backend & Virtual Camera",
+    "photo": "/assets/team/akram.jpg",
+    "linkedin": ""
+  },
+  {
+    "name": "Mai",
+    "role": "UI/UX Design & Frontend",
+    "photo": "/assets/team/mai.jpg",
+    "linkedin": ""
+  },
+  {
+    "name": "Shahd Kharboush",
+    "role": "Dataset & Model Training",
+    "photo": "/assets/team/shahd.jpg",
+    "linkedin": ""
+  },
+  {
+    "name": "Tasneem",
+    "role": "Hardware & Camera Integration",
+    "photo": "/assets/team/tasneem.jpg",
+    "linkedin": ""
+  },
+  {
+    "name": "Yasmin Ashraf",
+    "role": "Documentation & QA Testing",
+    "photo": "/assets/team/yasmin.jpg",
+    "linkedin": ""
+  }
+]

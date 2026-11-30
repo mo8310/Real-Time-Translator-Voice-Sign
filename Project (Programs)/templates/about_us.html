@@ -1,122 +1,32 @@
 {% extends "base.html" %}
-{% block title %}About &amp; Our Team | Cactus Team{% endblock %}
+{% block title %}About &amp; Team | QCats{% endblock %}
 
 {% block body %}
 <section class="glass-card">
-    <span class="hero-pill"><i class="fa-solid fa-seedling"></i> Cactus Team</span>
+    <span class="hero-pill"><i class="fa-solid fa-seedling"></i> QCats</span>
     <h2 class="section-heading">Our Team</h2>
     <p class="section-subtitle">
-        This customized edition of the Real-Time Sign Language Translator &amp; Virtual Camera is
-        maintained and presented by the <strong>Cactus Team</strong>.
-        Based on the original project by
-        <a href="https://github.com/Deva0813/Real-time-Sign-Language-Translator-Virtual-Camera" target="_blank" rel="noopener noreferrer">Deva0813</a>.
+        QCats is adapted and maintained by our team, based on the original project by
+        <a href="https://github.com/Deva0813/Real-time-Sign-Language-Translator-Virtual-Camera" target="_blank"
+            rel="noopener noreferrer">Deva0813</a>.
     </p>
 
-    <div class="team-grid">
-        <div class="member-card">
-            <div class="member-avatar">ME</div>
-            <div>
-                <h3>Mohamed Elalfy</h3>
-                <span>Cactus Team Member</span>
-            </div>
-        </div>
-        <div class="member-card">
-            <div class="member-avatar">AE</div>
-            <div>
-                <h3>Akram El-Naqer</h3>
-                <span>Cactus Team Member</span>
-            </div>
-        </div>
-        <div class="member-card">
-            <div class="member-avatar">M</div>
-            <div>
-                <h3>Mai</h3>
-                <span>Cactus Team Member</span>
-            </div>
-        </div>
-        <div class="member-card">
-            <div class="member-avatar">SK</div>
-            <div>
-                <h3>Shahd Kharboush</h3>
-                <span>Cactus Team Member</span>
-            </div>
-        </div>
-        <div class="member-card">
-            <div class="member-avatar">T</div>
-            <div>
-                <h3>Tasneem</h3>
-                <span>Cactus Team Member</span>
-            </div>
-        </div>
-        <div class="member-card">
-            <div class="member-avatar">YA</div>
-            <div>
-                <h3>Yasmin Ashraf</h3>
-                <span>Cactus Team Member</span>
-            </div>
-        </div>
-    </div>
+    <div class="team-grid" id="about-team-grid"></div>
 </section>
 
 <section class="glass-card spacer-top">
-    <span class="hero-pill"><i class="fa-solid fa-code-branch"></i> Original Credits</span>
-    <h2 class="section-heading">Original Project Authors</h2>
-    <p class="section-subtitle">
-        Based on the original open-source project by
-        <a href="https://github.com/Deva0813/Real-time-Sign-Language-Translator-Virtual-Camera" target="_blank" rel="noopener noreferrer">Deva0813</a>
-        (Team ID: <code>PNT2022TMID22290</code>, Vel Tech Multi Tech Dr. Rangarajan Dr. Sakunthala Engineering College, CSE).
+    <h2 class="section-heading">About QCats</h2>
+    <p class="section-subtitle mb-0">
+        QCats combines real-time hand and pose landmark detection with YOLOv5 gesture classification,
+        browser speech-to-text transcription, per-user translation history, and virtual camera streaming
+        so sign-language users and hearing speakers can communicate smoothly across in-person and online
+        video calls.
     </p>
-
-    <div class="orig-authors-grid">
-        <div class="orig-card">
-            <img class="orig-avatar" src="{{ url_for('static', filename='img/InShot_20200627_212915586.jpg') }}" alt="Devanand M">
-            <div class="orig-meta">
-                <h3>Devanand M</h3>
-                <p>Original Team Lead &bull; Base Program, UI/UX, CNN/YOLOv5 Model, Backend</p>
-                <div class="orig-links">
-                    <a href="https://github.com/Deva0813/" target="_blank" rel="noopener noreferrer" aria-label="Devanand GitHub"><i class="fa-brands fa-github"></i></a>
-                    <a href="https://www.linkedin.com/in/devanand-m-9a22351b3/" target="_blank" rel="noopener noreferrer" aria-label="Devanand LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-                    <a href="mailto:devanand151101@gmail.com" aria-label="Devanand Email"><i class="fa-solid fa-at"></i></a>
-                </div>
-            </div>
-        </div>
-
-        <div class="orig-card">
-            <img class="orig-avatar" src="{{ url_for('static', filename='img/dhinesh.jpeg') }}" alt="Dhinesh M">
-            <div class="orig-meta">
-                <h3>Dhinesh M</h3>
-                <p>Original Team Member &bull; Web Development, UI/UX Design, Documentation</p>
-                <div class="orig-links">
-                    <a href="https://github.com/mdhinesh" target="_blank" rel="noopener noreferrer" aria-label="Dhinesh GitHub"><i class="fa-brands fa-github"></i></a>
-                    <a href="https://www.linkedin.com/in/dhineshm615/" target="_blank" rel="noopener noreferrer" aria-label="Dhinesh LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-                    <a href="mailto:mdhinesh3103@gmail.com" aria-label="Dhinesh Email"><i class="fa-solid fa-at"></i></a>
-                </div>
-            </div>
-        </div>
-
-        <div class="orig-card">
-            <img class="orig-avatar" src="{{ url_for('static', filename='img/komesh.jpg') }}" alt="Komesh S">
-            <div class="orig-meta">
-                <h3>Komesh S</h3>
-                <p>Original Team Member &bull; Front-end Development, UI/UX Design, Documentation</p>
-                <div class="orig-links">
-                    <a href="https://github.com/komesshhh" target="_blank" rel="noopener noreferrer" aria-label="Komesh GitHub"><i class="fa-brands fa-github"></i></a>
-                    <a href="https://www.linkedin.com/in/komesh-s-73186a213/" target="_blank" rel="noopener noreferrer" aria-label="Komesh LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-                    <a href="mailto:komeshsiva@gmail.com" aria-label="Komesh Email"><i class="fa-solid fa-at"></i></a>
-                </div>
-            </div>
-        </div>
-
-        <div class="orig-card">
-            <img class="orig-avatar" src="{{ url_for('static', filename='img/balaji.jpg') }}" alt="Veluru Balaji">
-            <div class="orig-meta">
-                <h3>Veluru Balaji</h3>
-                <p>Original Team Member &bull; Front-end Development, Data Collection, Documentation</p>
-                <div class="orig-links">
-                    <a href="https://github.com/velurubalaji" target="_blank" rel="noopener noreferrer" aria-label="Veluru Balaji GitHub"><i class="fa-brands fa-github"></i></a>
-                </div>
-            </div>
-        </div>
-    </div>
 </section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    renderTeamGrid('about-team-grid');
+</script>
 {% endblock %}

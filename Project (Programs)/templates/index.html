@@ -1,37 +1,39 @@
 {% extends "base.html" %}
-{% block title %}Home | Real-Time Sign Language Translator — Cactus Team{% endblock %}
+{% block title %}Home | QCats{% endblock %}
 
 {% block body %}
 <section class="glass-card">
     <div class="hero-grid">
         <div>
-            <span class="hero-pill"><i class="fa-solid fa-seedling"></i> Cactus Team Edition</span>
+            <span class="hero-pill"><i class="fa-solid fa-seedling"></i> QCats</span>
             <h2 class="hero-title">Real-Time Sign Language Translator &amp; Virtual Camera</h2>
             <p class="hero-desc">
-                An accessible communication bridge powered by computer vision and deep learning.
-                Capture sign language gestures from your webcam for live text translation,
-                transcribe spoken speech in the browser, or stream captioned video directly into
-                video calls via the virtual camera.
+                Welcome to <strong>QCats</strong>. Translate sign language gestures into text from
+                your live webcam, transcribe spoken speech in your browser, save your personal
+                translation history, or stream captioned video directly into video calls.
             </p>
             <div class="hero-actions">
-                <a class="btn-primary-cactus" href="/choice">
-                    <i class="fa-solid fa-play"></i> Start Translating
+                <a class="btn-primary-qcats" href="/choice">
+                    <i class="fa-solid fa-play"></i> Open Translator
                 </a>
-                <a class="btn-secondary-cactus" href="/about">
-                    <i class="fa-solid fa-users"></i> Meet Our Team
+                <a class="btn-secondary-qcats" href="/about">
+                    <i class="fa-solid fa-users"></i> Meet the Team
+                </a>
+                <a class="btn-secondary-qcats" href="/profile">
+                    <i class="fa-solid fa-clock-rotate-left"></i> My Saved History
                 </a>
             </div>
         </div>
         <div class="hero-visual">
-            <img src="{{ url_for('static', filename='img/sign_lang_1.png') }}" alt="Sign Language Translation Illustration">
+            <img src="{{ url_for('static', filename='img/sign_lang_1.png') }}" alt="QCats Sign Language Translation">
         </div>
     </div>
 </section>
 
 <section class="glass-card spacer-top">
-    <h2 class="section-heading">How It Works</h2>
+    <h2 class="section-heading">How QCats Works</h2>
     <p class="section-subtitle">
-        Designed for clear, two-way communication between sign-language users and hearing speakers.
+        Two-way communication tools for sign-language users and hearing speakers.
     </p>
     <div class="grid-3">
         <div class="feature-card">
@@ -39,7 +41,7 @@
             <h3>Live Sign Recognition</h3>
             <p>
                 Extracts upper-body and hand landmarks with MediaPipe Holistic and classifies
-                gestures in real time using a YOLOv5 model.
+                gestures in real time with a YOLOv5 model.
             </p>
         </div>
         <div class="feature-card">
@@ -47,7 +49,7 @@
             <h3>Speech-to-Text</h3>
             <p>
                 Converts spoken words into readable on-screen captions using browser speech
-                recognition for fast responses.
+                recognition and saves transcripts to your account.
             </p>
         </div>
         <div class="feature-card">
@@ -64,75 +66,42 @@
 <section class="glass-card spacer-top">
     <div class="grid-2" style="align-items: center;">
         <div>
-            <h2 class="section-heading">Model Pipeline</h2>
-            <p class="section-subtitle" style="margin-bottom: 14px;">
+            <h2 class="section-heading">Recognition Pipeline</h2>
+            <p class="section-subtitle" style="margin-bottom: 16px;">
                 Each webcam frame is processed for pose and hand landmarks onto a clean skeleton
-                canvas before YOLOv5 inference, keeping predictions focused on gesture geometry
-                rather than room background.
+                canvas before YOLOv5 inference, keeping gesture recognition focused on hand shape
+                and posture rather than room background.
             </p>
             <div class="tech-strip">
-                <span class="tech-badge"><img src="{{ url_for('static', filename='img/python_icon.png') }}" alt="Python"> Python</span>
-                <span class="tech-badge"><img src="{{ url_for('static', filename='img/flask-logo.png') }}" alt="Flask"> Flask</span>
-                <span class="tech-badge"><img src="{{ url_for('static', filename='img/OpenCV_logo.png') }}" alt="OpenCV"> OpenCV</span>
-                <span class="tech-badge"><img src="{{ url_for('static', filename='img/mediapipe.png') }}" alt="MediaPipe"> MediaPipe</span>
-                <span class="tech-badge"><img src="{{ url_for('static', filename='img/tensorflow_logo.png') }}" alt="Deep Learning"> PyTorch / YOLOv5</span>
+                <span class="tech-badge"><img src="{{ url_for('static', filename='img/python_icon.png') }}"
+                        alt="Python"> Python</span>
+                <span class="tech-badge"><img src="{{ url_for('static', filename='img/flask-logo.png') }}" alt="Flask">
+                    Flask</span>
+                <span class="tech-badge"><img src="{{ url_for('static', filename='img/OpenCV_logo.png') }}"
+                        alt="OpenCV"> OpenCV</span>
+                <span class="tech-badge"><img src="{{ url_for('static', filename='img/mediapipe.png') }}"
+                        alt="MediaPipe"> MediaPipe</span>
+                <span class="tech-badge"><img src="{{ url_for('static', filename='img/tensorflow_logo.png') }}"
+                        alt="PyTorch"> PyTorch / YOLOv5</span>
             </div>
         </div>
         <div class="hero-visual">
-            <img src="{{ url_for('static', filename='img/modelCNN.png') }}" alt="Gesture Recognition Architecture Diagram">
+            <img src="{{ url_for('static', filename='img/modelCNN.png') }}" alt="QCats Gesture Recognition Pipeline">
         </div>
     </div>
 </section>
 
 <section class="glass-card spacer-top" id="our-team">
-    <h2 class="section-heading">Our Team &mdash; Cactus Team</h2>
+    <h2 class="section-heading">Our Team</h2>
     <p class="section-subtitle">
-        Adapted and maintained by the Cactus Team. Based on the original project by
-        <a href="https://github.com/Deva0813/Real-time-Sign-Language-Translator-Virtual-Camera" target="_blank" rel="noopener noreferrer">Deva0813</a>.
+        Meet the members behind <strong>QCats</strong>.
     </p>
-    <div class="team-grid">
-        <div class="member-card">
-            <div class="member-avatar">ME</div>
-            <div>
-                <h3>Mohamed Elalfy</h3>
-                <span>Cactus Team</span>
-            </div>
-        </div>
-        <div class="member-card">
-            <div class="member-avatar">AE</div>
-            <div>
-                <h3>Akram El-Naqer</h3>
-                <span>Cactus Team</span>
-            </div>
-        </div>
-        <div class="member-card">
-            <div class="member-avatar">M</div>
-            <div>
-                <h3>Mai</h3>
-                <span>Cactus Team</span>
-            </div>
-        </div>
-        <div class="member-card">
-            <div class="member-avatar">SK</div>
-            <div>
-                <h3>Shahd Kharboush</h3>
-                <span>Cactus Team</span>
-            </div>
-        </div>
-        <div class="member-card">
-            <div class="member-avatar">T</div>
-            <div>
-                <h3>Tasneem</h3>
-                <span>Cactus Team</span>
-            </div>
-        </div>
-        <div class="member-card">
-            <div class="member-avatar">YA</div>
-            <div>
-                <h3>Yasmin Ashraf</h3>
-                <span>Cactus Team</span>
-            </div>
-        </div>
-    </div>
+    <div class="team-grid" id="home-team-grid"></div>
 </section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    renderTeamGrid('home-team-grid');
+</script>
 {% endblock %}

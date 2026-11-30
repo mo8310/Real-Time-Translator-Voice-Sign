@@ -1,19 +1,21 @@
-# Real-Time Sign Language Translator & Virtual Camera (Cactus Team Edition)
+# QCats — Real-Time Sign Language Translator & Virtual Camera
 
-An AI-powered communication assistant that recognizes sign language gestures from a live webcam feed (MediaPipe Holistic + YOLOv5) and provides both a web interface (sign-to-text & browser speech-to-text) and an OBS-backed virtual camera feed (`SignCam.py`) for video conferencing apps.
+**QCats** is an AI-powered sign language communication platform built with MediaPipe Holistic, YOLOv5, Flask, and OBS Virtual Camera (`SignCam.py`). Users sign up and log in with `bcrypt`-hashed credentials, translate sign gestures from a live webcam into text, transcribe speech in the browser, save their own translation history, or stream captioned video into video conferencing apps.
 
-> **Attribution:** Based on the original open-source project **Real-Time Communication System Powered by AI for Specially Abled** by **Deva0813** — [github.com/Deva0813/Real-time-Sign-Language-Translator-Virtual-Camera](https://github.com/Deva0813/Real-time-Sign-Language-Translator-Virtual-Camera).
+> **Credit:** QCats is adapted and maintained by our team, based on the original project by **Deva0813** — [github.com/Deva0813/Real-time-Sign-Language-Translator-Virtual-Camera](https://github.com/Deva0813/Real-time-Sign-Language-Translator-Virtual-Camera).
 
 ---
 
-## Our Team (Cactus Team)
+## Our Team (Cactus)
 
-- **Mohamed Elalfy**
-- **Akram El-Naqer**
-- **Mai**
-- **Shahd Kharboush**
-- **Tasneem**
-- **Yasmin Ashraf**
+- **Mohamed Elalfy** — Model & AI Lead
+- **Akram El-Naqer** — Backend & Virtual Camera
+- **Mai** — UI/UX Design & Frontend
+- **Shahd Kharboush** — Dataset & Model Training
+- **Tasneem** — Hardware & Camera Integration
+- **Yasmin Ashraf** — Documentation & QA Testing
+
+Team metadata is stored in [team.json](team.json) with photo slots at `assets/team/<firstname>.jpg`.
 
 ---
 
@@ -30,54 +32,54 @@ Original Demo Video: [YouTube Demo](https://www.youtube.com/watch?v=O6DDeSUXrNs)
 
 ---
 
-## How the Project Works
+## How QCats Works
 
-1. **Camera Input (`OpenCV`)**: Captures live frames from the local webcam (`cv2.VideoCapture(0, cv2.CAP_DSHOW)`).
-2. **Landmark Extraction (`MediaPipe Holistic`)**: Detects pose, left-hand, and right-hand landmarks and renders them onto a black canvas so gesture recognition focuses on skeletal motion rather than background clutter.
-3. **Gesture Classification (`YOLOv5` / PyTorch)**:
-   - The web translator (`Project (Programs)/body.py` -> `signLang/weights/best.pt`) recognizes 17 sign classes (`Hello`, `Thank you`, `I love you`, `Yes`, `Please`, `Sorry`, `Bye`, `No`, `How are you`, `I am fine`, `Help`, `Bathroom`, `What`, `Stop`, `Friend`, `Which`, `Who`).
-   - The virtual camera (`Project (Programs)/SignCam.py` -> `modelS/weights/best.pt`) recognizes 23 sign classes (adding `I`, `You`, `Eat`, `Again`, `More`, `How`, `You're Welcome`).
-4. **Web UI (`Project (Programs)/app.py`, Flask)**:
-   - `/home`: Overview, architecture, and Cactus Team section.
-   - `/choice`: Choose between **Sign-to-Text** (`/translate`) and **Voice-to-Text** (`/audio`).
-   - `/translate`: Streams `/video` (MJPEG) and polls `/label` for live recognized sign text.
-   - `/audio`: Uses the browser Web Speech API (`SpeechRecognition` / `webkitSpeechRecognition`) to transcribe spoken audio to text.
-   - `/about`: Cactus Team and Original Project Credits.
-   - `/`, `/signup`, `/profile`: Account routes backed by `backend/mongo.py` and `backend/fpwd.py` (optional; guest access to `/home` works without database credentials).
-5. **Virtual Camera (`Project (Programs)/SignCam.py`)**: Uses `pyvirtualcam` + **OBS Virtual Camera** to output a `1280x720 @ 30fps` video stream with recognized sign captions overlaid at the bottom of the frame.
+1. **Camera Input (`OpenCV`)**: Captures live webcam frames (`cv2.VideoCapture(0, cv2.CAP_DSHOW)`).
+2. **Landmark Extraction (`MediaPipe Holistic`)**: Extracts pose, left-hand, and right-hand landmarks onto a clean black canvas before classification.
+3. **Gesture Model (`YOLOv5` / PyTorch)**:
+   - Web translator ([Project (Programs)/body.py](Project%20(Programs)/body.py) → `signLang/weights/best.pt`): 17 sign classes.
+   - Virtual camera ([Project (Programs)/SignCam.py](Project%20(Programs)/SignCam.py) → `modelS/weights/best.pt`): 23 sign classes.
+4. **Accounts & Database ([Project (Programs)/backend/db.py](Project%20(Programs)/backend/db.py))**:
+   - Local SQLite database (`Project (Programs)/qcats.db`) storing users, `bcrypt`-hashed passwords, profiles, and per-user translation logs.
+   - On first startup, reads `ADMIN_EMAIL` and `ADMIN_PASSWORD` from `.env` to create the `Alfy` admin account if not already present.
+5. **Web UI ([Project (Programs)/app.py](Project%20(Programs)/app.py), Flask)**:
+   - `/login` & `/signup` & `/logout`: Required authentication before accessing the translator.
+   - `/home`: Overview, workflow, and team section.
+   - `/choice`, `/translate`, `/audio`: Live sign translation (`/video`, `/label`) and browser speech-to-text, with per-user saved translation history (`/history`).
+   - `/about`: Team cards loaded dynamically from `team.json` plus the original project credit.
+   - `/profile`: Per-user profile editing, password change, and personal translation log.
+6. **Virtual Camera ([Project (Programs)/SignCam.py](Project%20(Programs)/SignCam.py))**: Streams `1280x720 @ 30fps` video with recognized gesture captions via `pyvirtualcam` and OBS Virtual Camera.
 
 ---
 
-## Background Image Configuration
+## Setup & Configuration
 
-Place your university background image at:
-
-```text
-assets/university-bg.jpg
+### 1. Environment Variables (`.env`)
+Copy `.env.example` to `.env` and fill in your credentials (never commit `.env`):
+```env
+FLASK_SECRET_KEY=your-random-secret
+ADMIN_EMAIL=your-admin-email
+ADMIN_PASSWORD=your-admin-password
+TEST_USER_NAME=
+TEST_USER_EMAIL=
+TEST_USER_PASSWORD=
 ```
 
-The CSS rule in `Project (Programs)/static/theme.css` (`--page-bg-image: url("/assets/university-bg.jpg");`) loads this file via the `/assets/<filename>` route in `app.py` and falls back to a neutral `#eef2f5` color when the file is absent.
+### 2. Custom University Background & Team Photos
+- University background image: `assets/university-bg.jpg` (referenced in `Project (Programs)/static/theme.css` with neutral fallback `#eef2f5`).
+- Team member photos: `assets/team/<firstname>.jpg` (`mohamed.jpg`, `akram.jpg`, `mai.jpg`, `shahd.jpg`, `tasneem.jpg`, `yasmin.jpg`), configured in `team.json`.
 
----
-
-## Setup & Running Locally (Windows)
-
-### 1. Prerequisites
-- Python 3.10 (virtual environment located at `Project (Programs)/.venv`)
-- **OBS Studio** installed (for the OBS Virtual Camera backend used by `pyvirtualcam`)
-- A working webcam
-
-### 2. Run the Web Application
+### 3. Run the Web Application
 ```powershell
 cd "Project (Programs)"
 .\.venv\Scripts\python.exe app.py
 ```
-Then open **http://127.0.0.1:5000/home** (or `http://127.0.0.1:5000/` for the login screen).
+Open **http://127.0.0.1:5000/** to sign up or log in.
 
-### 3. Run the Virtual Camera
-Close any browser tab currently streaming `/translate` first so the webcam is free, then run:
+### 4. Run the Virtual Camera
+Close any browser tab streaming `/translate`, then run:
 ```powershell
 cd "Project (Programs)"
 .\.venv\Scripts\python.exe SignCam.py
 ```
-In Zoom, Google Meet, or Microsoft Teams, open **Video Settings -> Camera** and select **OBS Virtual Camera**.
+In Zoom, Google Meet, or Microsoft Teams, open **Settings → Video → Camera** and choose **OBS Virtual Camera**.

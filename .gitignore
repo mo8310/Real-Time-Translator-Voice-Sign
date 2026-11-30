@@ -3,5 +3,9 @@
 __pycache__/
 *.py[cod]
 *.log
+*.db
+*.sqlite3
+.env
+.flask_secret
 .DS_Store
 Thumbs.db
