@@ -20,7 +20,9 @@ Live video enters through OpenCV (`cv2.VideoCapture`). Instead of feeding clutte
 
 *The sign-in page, requiring user authentication before accessing the translator or saved history.*
 
-![Live Sign Translator](assets/screenshots/translator.png)
+
+<img width="1356" height="676" alt="Screenshot 2026-11-30 234931" src="https://github.com/user-attachments/assets/52c9fdd1-b7cd-4c61-ab04-f67d109f1b32" />
+<img width="1338" height="607" alt="Screenshot 2026-11-30 235005" src="https://github.com/user-attachments/assets/9114078f-149a-4416-b835-ea17bd52ecde" />
 
 *The live translation workspace showing the webcam feed with MediaPipe landmark overlays alongside the predicted gesture output and recent user history.*
 
