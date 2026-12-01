@@ -4,7 +4,7 @@
 
 Everyday communication between sign-language users and people who do not know sign language remains a significant barrier in classrooms, clinics, workplaces, and remote video meetings. When an interpreter is unavailable, simple conversations require written notes or external tools that interrupt the natural flow of interaction. **Real-Time Translator (Voice & Sign)** addresses this gap by combining computer vision, real-time speech transcription, user accounts, and virtual camera streaming in a single accessible platform. A sign-language user can perform gestures in front of a standard webcam to produce live on-screen text and video-call captions, while a hearing speaker can use the browser speech-to-text mode to reply in readable text on the same screen.
 
-## How It Works
+## How It Works 
 
 Real-Time Translator (Voice & Sign) separates frame capture and landmark extraction, gesture inference, user account persistence, web delivery, and virtual camera output into distinct layers inside the `ishara/` package:
 
