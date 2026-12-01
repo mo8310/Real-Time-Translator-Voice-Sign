@@ -32,9 +32,6 @@ Live video enters through OpenCV (`cv2.VideoCapture`). Instead of feeding clutte
 
 *The administrator account profile view for `Alfy`, displaying isolated profile details and per-user saved translation history.*
 
-![Virtual Camera Output Frame](assets/screenshots/virtual-camera.png)
-
-*A `1280x720` virtual camera output frame rendered by `virtual_camera.py` with the bottom gesture caption bar ready for video-call streaming via OBS Virtual Camera.*
 
 ## Design and Engineering Decisions
 
